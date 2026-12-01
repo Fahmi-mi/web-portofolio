@@ -31,9 +31,9 @@
 		</h2>
 
 		{#each marqueeTracks as row}
-			<div class="marquee-row {row.spacingClass}" aria-hidden="true">
-				<!-- Vertical padding inside overflow-hidden prevents -translate-y-0.5 hover borders from clipping -->
-				<div class="marquee-mask overflow-hidden py-2">
+			<div class="marquee-row overflow-x-clip overflow-y-visible {row.spacingClass}" aria-hidden="true">
+				<!-- Clip X only and give generous Y padding so lifted hover borders never clip -->
+				<div class="marquee-mask overflow-x-clip overflow-y-visible py-3">
 					<div class="{row.trackClass} flex w-max items-center">
 						{#each [false, true] as isDuplicate}
 							{#each row.skills as skill}
