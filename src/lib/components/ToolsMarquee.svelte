@@ -15,6 +15,10 @@
 			items: 'Laravel, Airflow, PostgreSQL, TimescaleDB, DuckDB, Redis, Docker'
 		}
 	];
+	const marqueeTracks = [
+		{ skills: MARQUEE_ROWS.top, trackClass: 'marquee-track-left', spacingClass: '' },
+		{ skills: MARQUEE_ROWS.bottom, trackClass: 'marquee-track-right', spacingClass: 'mb-10' }
+	];
 </script>
 
 <section id="stack" class="border-t border-[var(--line)] py-[clamp(56px,9vw,120px)]">
@@ -26,43 +30,25 @@
 			Tools I use
 		</h2>
 
-		<div class="marquee-row overflow-hidden py-1.5" style="margin-inline: calc(50% - 50vw);" aria-hidden="true">
-			<div class="marquee-mask overflow-hidden">
-				<div class="marquee-track-left flex w-max items-center">
-					{#each MARQUEE_ROWS.top as skill}
-						<span class="mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)]">
-							<SkillIcon iconSrc={skill.iconSrc} />
-							<span>{skill.name}</span>
-						</span>
-					{/each}
-					{#each MARQUEE_ROWS.top as skill}
-						<span class="marquee-duplicate mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)]">
-							<SkillIcon iconSrc={skill.iconSrc} />
-							<span>{skill.name}</span>
-						</span>
-					{/each}
+		{#each marqueeTracks as row}
+			<div class="marquee-row {row.spacingClass}" aria-hidden="true">
+				<!-- Vertical padding inside overflow-hidden prevents -translate-y-0.5 hover borders from clipping -->
+				<div class="marquee-mask overflow-hidden py-2">
+					<div class="{row.trackClass} flex w-max items-center">
+						{#each [false, true] as isDuplicate}
+							{#each row.skills as skill}
+								<span
+									class="{isDuplicate ? 'marquee-duplicate ' : ''}mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)]"
+								>
+									<SkillIcon iconSrc={skill.iconSrc} />
+									<span>{skill.name}</span>
+								</span>
+							{/each}
+						{/each}
+					</div>
 				</div>
 			</div>
-		</div>
-
-		<div class="marquee-row mb-10 overflow-hidden py-1.5" style="margin-inline: calc(50% - 50vw);" aria-hidden="true">
-			<div class="marquee-mask overflow-hidden">
-				<div class="marquee-track-right flex w-max items-center">
-					{#each MARQUEE_ROWS.bottom as skill}
-						<span class="mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)]">
-							<SkillIcon iconSrc={skill.iconSrc} />
-							<span>{skill.name}</span>
-						</span>
-					{/each}
-					{#each MARQUEE_ROWS.bottom as skill}
-						<span class="marquee-duplicate mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)]">
-							<SkillIcon iconSrc={skill.iconSrc} />
-							<span>{skill.name}</span>
-						</span>
-					{/each}
-				</div>
-			</div>
-		</div>
+		{/each}
 
 		<details class="mt-2">
 			<summary class="cursor-pointer py-1.5 text-[15px] font-semibold text-[var(--mute)] transition-colors hover:text-[var(--ink)]">
