@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SYSTEM_BRIDGE_EDGES } from '../src/lib/data/portfolio';
+import { computeGlobalConfidence } from '../src/lib/utils/canvasField';
 import {
 	PORTFOLIO_GRAPH_EDGES,
 	PORTFOLIO_GRAPH_NODES,
@@ -7,6 +8,10 @@ import {
 	projectPoint3D,
 	rotatePoint3D
 } from '../src/lib/utils/graph3d';
+import {
+	computeContinuousSceneIndex,
+	computeDecideFalseAcceptRate
+} from '../src/lib/utils/storyScenes';
 import {
 	clampScrollStage,
 	computeBipartitePath,
@@ -115,5 +120,17 @@ describe('component interaction helpers', () => {
 		const target = projected[0];
 		expect(findNearestProjectedNode(projected, target.sx + 2, target.sy - 2, 30)?.id).toBe(target.id);
 		expect(findNearestProjectedNode(projected, -200, -200, 30)).toBeNull();
+	});
+
+	it('maps scroll progress cleanly to global confidence, 4-stage story index, and RAGTruth false-accept rate', () => {
+		expect(computeGlobalConfidence(0)).toBeCloseTo(0.1, 4);
+		expect(computeGlobalConfidence(1)).toBeCloseTo(0.98, 4);
+
+		expect(computeContinuousSceneIndex(400, 400, 1200)).toBeCloseTo(0.5, 4);
+		expect(computeContinuousSceneIndex(1200, 400, 1200)).toBeCloseTo(1.5, 4);
+		expect(computeContinuousSceneIndex(5000, 400, 1200)).toBeCloseTo(3.9999, 4);
+
+		expect(computeDecideFalseAcceptRate(0)).toBeCloseTo(13.52, 2);
+		expect(computeDecideFalseAcceptRate(1)).toBeCloseTo(1.96, 2);
 	});
 });

@@ -1,78 +1,62 @@
 <script lang="ts">
-	import { tick } from 'svelte';
-	import TopNav from '$lib/components/TopNav.svelte';
-	import HeroSpecimen from '$lib/components/HeroSpecimen.svelte';
-	import ScrollyArchitecture from '$lib/components/ScrollyArchitecture.svelte';
-	import ProjectsGrid from '$lib/components/ProjectsGrid.svelte';
-	import ExperienceHonors from '$lib/components/ExperienceHonors.svelte';
-	import SkillsContact from '$lib/components/SkillsContact.svelte';
-	import type { ProjectFilter } from '$lib/data/portfolio';
-	import type { GraphNodeDef } from '$lib/utils/graph3d';
+	import { onMount } from 'svelte';
+	import HeroField from '$lib/components/HeroField.svelte';
+	import StoryPipeline from '$lib/components/StoryPipeline.svelte';
+	import EmbeddingCloud from '$lib/components/EmbeddingCloud.svelte';
+	import AboutProjects from '$lib/components/AboutProjects.svelte';
+	import ExperienceTimeline from '$lib/components/ExperienceTimeline.svelte';
+	import ToolsMarquee from '$lib/components/ToolsMarquee.svelte';
+	import ContactFooter from '$lib/components/ContactFooter.svelte';
+	import { clamp01, computeGlobalConfidence } from '$lib/utils/canvasField';
 
-	let stageSelection = $state<{ index: number; seq: number } | null>(null);
-	let projectSelection = $state<{
-		filter: ProjectFilter;
-		projectId: string | null;
-		seq: number;
-	} | null>(null);
-	let experienceSelection = $state<{
-		runIndex?: number;
-		honorIndex?: number;
-		seq: number;
-	} | null>(null);
-	let seqCounter = 0;
+	let confidence = $state(0.1);
+	let pointerX = $state(-999);
+	let pointerY = $state(-999);
 
-	async function handleSelectGraphNode(node: GraphNodeDef) {
-		seqCounter += 1;
-		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const behavior: ScrollBehavior = reduced ? 'auto' : 'smooth';
+	onMount(() => {
+		let rafPending = false;
+		const syncConfidence = () => {
+			rafPending = false;
+			const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+			const ratio = maxScroll > 0 ? clamp01(window.scrollY / maxScroll) : 0;
+			confidence = computeGlobalConfidence(ratio);
+		};
 
-		if (node.section === 'about' && typeof node.stageIndex === 'number') {
-			stageSelection = { index: node.stageIndex, seq: seqCounter };
-			return;
-		}
-
-		if (node.section === 'projects') {
-			projectSelection = {
-				filter: node.projectFilter ?? 'all',
-				projectId: node.projectId ?? null,
-				seq: seqCounter
-			};
-			if (!node.projectId) {
-				await tick();
-				document.getElementById('projects')?.scrollIntoView({ behavior, block: 'start' });
+		const onScroll = () => {
+			if (!rafPending) {
+				rafPending = true;
+				window.requestAnimationFrame(syncConfidence);
 			}
-			return;
-		}
+		};
 
-		if (node.section === 'experience') {
-			experienceSelection = {
-				runIndex: node.runIndex,
-				honorIndex: node.honorIndex,
-				seq: seqCounter
-			};
-			await tick();
-			const targetId =
-				typeof node.honorIndex === 'number'
-					? 'honors-spotlight'
-					: typeof node.runIndex === 'number'
-						? `exp-run-${node.runIndex}`
-						: 'experience';
-			const targetEl = document.getElementById(targetId) ?? document.getElementById('experience');
-			targetEl?.scrollIntoView({ behavior, block: 'center' });
-		}
-	}
+		const onPointerMove = (e: PointerEvent) => {
+			pointerX = e.clientX;
+			pointerY = e.clientY;
+		};
+
+		syncConfidence();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', syncConfidence, { passive: true });
+		window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', syncConfidence);
+			window.removeEventListener('pointermove', onPointerMove);
+		};
+	});
 </script>
 
 <svelte:head>
 	<title>Fahmi Haqqul Ihsan</title>
 </svelte:head>
 
-<TopNav />
+<HeroField {confidence} {pointerX} {pointerY} />
 <main>
-	<HeroSpecimen onSelectNode={handleSelectGraphNode} />
-	<ScrollyArchitecture externalStage={stageSelection} />
-	<ProjectsGrid externalSelection={projectSelection} />
-	<ExperienceHonors externalSelection={experienceSelection} />
-	<SkillsContact />
+	<StoryPipeline />
+	<EmbeddingCloud {pointerX} {pointerY} />
+	<AboutProjects />
+	<ExperienceTimeline />
+	<ToolsMarquee />
+	<ContactFooter {confidence} {pointerX} {pointerY} />
 </main>
