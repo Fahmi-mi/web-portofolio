@@ -16,6 +16,7 @@ import { resolveScrambledText } from '../src/lib/utils/decodeHeading';
 import {
 	clampScrollStage,
 	computeBipartitePath,
+	computeScrubWordCount,
 	copyEmailSafely,
 	getConnectedEdges,
 	getDomainTopologyHighlight,
@@ -138,5 +139,9 @@ describe('component interaction helpers', () => {
 		expect(mid).toHaveLength('Tools I use'.length);
 		expect(mid[5]).toBe(' ');
 		expect(resolveScrambledText('Tools I use', 1)).toBe('Tools I use');
+
+		expect(computeScrubWordCount(900, 120, 1000, 16)).toBe(0);
+		expect(computeScrubWordCount(540, 120, 1000, 16)).toBe(8);
+		expect(computeScrubWordCount(200, 120, 1000, 16)).toBe(16);
 	});
 });

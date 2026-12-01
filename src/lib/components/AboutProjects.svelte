@@ -3,6 +3,7 @@
 	import ProjectMedia from '$lib/components/ProjectMedia.svelte';
 	import { FEATURED_PROJECTS, SECONDARY_PROJECTS, type ProjectMediaSpec } from '$lib/data/portfolio';
 	import { decodeHeading } from '$lib/utils/decodeHeading';
+	import { computeScrubWordCount } from '$lib/utils/interactions';
 
 	interface ArchiveProjectRow {
 		id: string;
@@ -133,8 +134,14 @@
 	const dsRows = allRows.filter((r) => r.categoryLabel === 'Data Science & AI');
 	const sweRows = allRows.filter((r) => r.categoryLabel === 'Software Eng');
 
+	const aboutStatement =
+		'I turn noisy data and manual workflows into reliable software, with the statistics to prove it works.';
+	const aboutWords = aboutStatement.split(' ');
+
 	let selectedProjectId = $state<string | null>(null);
 	let revealedIds = $state<Record<string, boolean>>({});
+	let litWordCount = $state(0);
+	let scrubEl = $state<HTMLParagraphElement>();
 	let rowEls: Record<string, HTMLElement> = {};
 
 	const selectedProject = $derived(
@@ -169,7 +176,34 @@
 		);
 
 		Object.values(rowEls).forEach((el) => el && io.observe(el));
-		return () => io.disconnect();
+
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (reduced) {
+			litWordCount = aboutWords.length;
+			return () => io.disconnect();
+		}
+
+		let rafId = 0;
+		const syncScrub = () => {
+			rafId = 0;
+			if (!scrubEl) return;
+			const rect = scrubEl.getBoundingClientRect();
+			litWordCount = computeScrubWordCount(rect.top, rect.height, window.innerHeight, aboutWords.length);
+		};
+		const scheduleScrub = () => {
+			if (!rafId) rafId = window.requestAnimationFrame(syncScrub);
+		};
+
+		syncScrub();
+		window.addEventListener('scroll', scheduleScrub, { passive: true });
+		window.addEventListener('resize', scheduleScrub);
+
+		return () => {
+			io.disconnect();
+			window.removeEventListener('scroll', scheduleScrub);
+			window.removeEventListener('resize', scheduleScrub);
+			if (rafId) window.cancelAnimationFrame(rafId);
+		};
 	});
 </script>
 
@@ -183,8 +217,15 @@
 
 <section id="about" class="border-t border-[var(--line)] py-[clamp(56px,9vw,120px)]">
 	<div class="wrap">
-		<p class="font-display m-0 max-w-[26ch] text-[clamp(24px,3.6vw,44px)] leading-[1.25] font-bold tracking-[-0.02em] text-[var(--ink)]">
-			I turn noisy data and manual workflows into reliable software, with the statistics to prove it works.
+		<p
+			id="scrub"
+			bind:this={scrubEl}
+			aria-label={aboutStatement}
+			class="font-display m-0 max-w-[26ch] text-[clamp(24px,3.6vw,44px)] leading-[1.25] font-bold tracking-[-0.02em]"
+		>
+			{#each aboutWords as word, i}
+				<span class:lit={i < litWordCount}>{word}</span>{#if i < aboutWords.length - 1}{' '}{/if}
+			{/each}
 		</p>
 		<div class="mt-8 flex flex-wrap gap-2.5">
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
@@ -383,9 +424,23 @@
 		transform: scaleX(1);
 	}
 
+	#scrub span {
+		color: #c5ccdb;
+		transition: color 0.25s;
+	}
+
+	#scrub span.lit {
+		color: var(--ink);
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.project-row::before {
 			transform: scaleX(1);
+			transition: none;
+		}
+
+		#scrub span {
+			color: var(--ink);
 			transition: none;
 		}
 	}
