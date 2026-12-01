@@ -116,7 +116,7 @@ export const PROFILE = {
 	gpa: '3.74 / 4.00',
 	primaryRole: 'Data Science & AI Engineering',
 	secondaryRole: 'Software Engineering',
-	bio: 'I build calibrated AI systems, causal decision engines, and production web platforms, combining statistical rigor with backend and data engineering to turn complex workflows into reliable software.',
+	bio: 'Data Science & Backend Engineer. Statistical ML and production backends, measured before they ship.',
 	email: 'fahmihaqqulihsan@gmail.com',
 	linkedin: 'https://linkedin.com/in/fahmi-haqqul-ihsan-b13276326',
 	github: 'https://github.com/Fahmi-mi',
