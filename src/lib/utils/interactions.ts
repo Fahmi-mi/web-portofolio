@@ -74,3 +74,16 @@ export function updateCardSpotlight(event: PointerEvent & { currentTarget: HTMLE
 	event.currentTarget.style.setProperty('--spot-x', `${Math.round(event.clientX - rect.left)}px`);
 	event.currentTarget.style.setProperty('--spot-y', `${Math.round(event.clientY - rect.top)}px`);
 }
+
+/** Computes how many words turn to full ink as the statement scrolls through the viewport. */
+export function computeScrubWordCount(
+	rectTop: number,
+	rectHeight: number,
+	viewportHeight: number,
+	totalWords: number
+): number {
+	const span = viewportHeight * 0.5 + rectHeight;
+	if (span <= 0 || totalWords <= 0) return 0;
+	const progress = Math.max(0, Math.min(1, (viewportHeight * 0.85 - rectTop) / span));
+	return Math.round(progress * totalWords);
+}
