@@ -31,14 +31,13 @@
 		</h2>
 
 		{#each marqueeTracks as row}
-			<div class="marquee-row overflow-x-clip overflow-y-visible {row.spacingClass}" aria-hidden="true">
-				<!-- Clip X only and give generous Y padding so lifted hover borders never clip -->
-				<div class="marquee-mask overflow-x-clip overflow-y-visible py-3">
+			<div class="marquee-row {row.spacingClass}" aria-hidden="true">
+				<div class="marquee-mask overflow-x-clip py-1.5">
 					<div class="{row.trackClass} flex w-max items-center">
 						{#each [false, true] as isDuplicate}
 							{#each row.skills as skill}
 								<span
-									class="{isDuplicate ? 'marquee-duplicate ' : ''}mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--ink)]"
+									class="{isDuplicate ? 'marquee-duplicate ' : ''}mr-2.5 inline-flex shrink-0 items-center gap-2.5 rounded-full bg-[var(--surf)] px-4.5 py-2 text-[15px] font-semibold text-[var(--ink)]"
 								>
 									<SkillIcon iconSrc={skill.iconSrc} />
 									<span>{skill.name}</span>
