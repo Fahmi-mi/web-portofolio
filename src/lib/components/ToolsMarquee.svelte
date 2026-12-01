@@ -1,6 +1,7 @@
 <script lang="ts">
 	import SkillIcon from '$lib/components/SkillIcon.svelte';
 	import { MARQUEE_ROWS } from '$lib/data/portfolio';
+	import { decodeHeading } from '$lib/utils/decodeHeading';
 
 	const categoryGroups = [
 		{ name: 'Languages', items: 'Python, SQL, TypeScript, Go, PHP' },
@@ -18,7 +19,10 @@
 
 <section id="stack" class="border-t border-[var(--line)] py-[clamp(56px,9vw,120px)]">
 	<div class="wrap">
-		<h2 class="font-display mb-8 text-[clamp(30px,4.6vw,58px)] font-extrabold text-[var(--ink)]">
+		<h2
+			use:decodeHeading
+			class="font-display mb-8 text-[clamp(30px,4.6vw,58px)] font-extrabold text-[var(--ink)]"
+		>
 			Tools I use
 		</h2>
 

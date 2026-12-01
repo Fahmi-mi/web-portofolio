@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import ProjectMedia from '$lib/components/ProjectMedia.svelte';
 	import { FEATURED_PROJECTS, SECONDARY_PROJECTS, type ProjectMediaSpec } from '$lib/data/portfolio';
+	import { decodeHeading } from '$lib/utils/decodeHeading';
 
 	interface ArchiveProjectRow {
 		id: string;
@@ -204,7 +205,10 @@
 
 <section id="work" class="border-t border-[var(--line)] py-[clamp(56px,9vw,120px)]">
 	<div class="wrap">
-		<h2 class="font-display mb-8 text-[clamp(30px,4.6vw,58px)] font-extrabold text-[var(--ink)]">
+		<h2
+			use:decodeHeading
+			class="font-display mb-8 text-[clamp(30px,4.6vw,58px)] font-extrabold text-[var(--ink)]"
+		>
 			Selected projects
 		</h2>
 
@@ -269,10 +273,10 @@
 	</div>
 </section>
 
-<!-- Non-scrolling centered detail modal with background scroll lock -->
+<!-- Non-scrolling centered detail modal aligned with the light architectural system -->
 {#if selectedProject}
 	<div
-		class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden overscroll-none bg-[#0F172A]/45 p-4 backdrop-blur-sm sm:p-6"
+		class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden overscroll-none bg-[#0F172A]/40 p-4 backdrop-blur-xs sm:p-6"
 		role="presentation"
 		onclick={(e) => {
 			if (e.target === e.currentTarget) selectedProjectId = null;
@@ -282,23 +286,23 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="project-modal-title"
-			class="modal-enter relative w-full max-w-5xl overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surf)] p-5 shadow-[0_32px_80px_-20px_rgba(15,23,42,0.35)] sm:p-7"
+			class="modal-enter relative w-full max-w-5xl overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--surf)] p-5 shadow-[0_32px_72px_-24px_rgba(15,23,42,0.24)] sm:p-8"
 		>
-			<div class="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-3">
-				<span class="font-mono-tech text-xs font-semibold text-[var(--acc)]">
+			<div class="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-3.5">
+				<span class="text-sm font-semibold text-[var(--acc)]">
 					{selectedProject.categoryLabel}
 				</span>
 				<button
 					type="button"
 					onclick={() => (selectedProjectId = null)}
-					class="font-mono-tech cursor-pointer rounded-full border border-[var(--line)] px-4 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
+					class="cursor-pointer rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--surf)] px-4 py-1 text-xs font-semibold text-[var(--ink)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--bg)]"
 				>
 					Close
 				</button>
 			</div>
 
-			<div class="mt-5 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-				<div class="aspect-[16/9] max-h-[210px] w-full overflow-hidden rounded-2xl shadow-[0_18px_42px_-20px_rgba(15,23,42,0.28)] sm:aspect-[16/10] sm:max-h-none">
+			<div class="mt-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+				<div class="aspect-[16/9] max-h-[210px] w-full overflow-hidden rounded-[18px] border border-[var(--line)] bg-[var(--bg)] sm:aspect-[16/10] sm:max-h-none">
 					<ProjectMedia
 						variant={selectedProject.visualVariant}
 						title={selectedProject.title}
@@ -308,17 +312,17 @@
 
 				<div class="flex flex-col justify-between">
 					<div>
-						<h3 id="project-modal-title" class="font-display text-xl font-extrabold text-[var(--ink)] sm:text-2xl">
+						<h3 id="project-modal-title" class="font-display text-2xl font-extrabold text-[var(--ink)] sm:text-[28px]">
 							{selectedProject.title}
 						</h3>
-						<p class="mt-2 text-xs leading-relaxed text-[var(--mute)] sm:text-sm">
+						<p class="mt-2.5 text-sm leading-relaxed text-[var(--mute)] sm:text-[15px]">
 							{selectedProject.fullSummary}
 						</p>
 
 						{#if selectedProject.highlights.length > 0}
-							<ul class="mt-3 space-y-1.5 text-xs leading-snug text-[var(--ink)]">
+							<ul class="mt-4 space-y-2 text-xs leading-snug text-[var(--ink)] sm:text-[13px]">
 								{#each selectedProject.highlights as bullet}
-									<li class="flex items-start gap-2">
+									<li class="flex items-start gap-2.5">
 										<span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acc)]" aria-hidden="true"></span>
 										<span>{bullet}</span>
 									</li>
@@ -328,19 +332,19 @@
 
 						<div class="mt-4 flex flex-wrap gap-1.5">
 							{#each selectedProject.stack as tech}
-								<span class="font-mono-tech rounded-full border border-[var(--line)] bg-[var(--bg)] px-2.5 py-0.5 text-[10.5px] font-medium text-[var(--ink)]">
+								<span class="rounded-full border border-[var(--line)] bg-[var(--bg)] px-3 py-1 text-xs font-medium text-[var(--mute)]">
 									{tech}
 								</span>
 							{/each}
 						</div>
 					</div>
 
-					<div class="mt-5 flex flex-wrap items-center gap-3 pt-1">
+					<div class="mt-6 flex flex-wrap items-center gap-3">
 						<a
 							href={selectedProject.repoUrl}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="rounded-full bg-[var(--ink)] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--acc)]"
+							class="rounded-full border-[1.5px] border-[var(--acc)] bg-[var(--acc)] px-5 py-2 text-sm font-semibold text-white transition-transform duration-150 hover:-translate-y-0.5"
 						>
 							Repository
 						</a>
@@ -349,7 +353,7 @@
 								href={selectedProject.liveUrl}
 								target="_blank"
 								rel="noopener noreferrer"
-								class="rounded-full bg-[var(--hot)] px-5 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+								class="rounded-full border-[1.5px] border-[var(--ink)] bg-[var(--surf)] px-5 py-2 text-sm font-semibold text-[var(--ink)] transition-transform duration-150 hover:-translate-y-0.5"
 							>
 								Live Demo
 							</a>

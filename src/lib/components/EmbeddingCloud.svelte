@@ -80,7 +80,7 @@
 		const ctrl = mountCanvasLoop(canvas, (ctx, w, h, t) => {
 			const rect = container.getBoundingClientRect();
 			const targetP = clamp01(-rect.top / Math.max(1, rect.height - window.innerHeight));
-			smoothProgress += (targetP - smoothProgress) * 0.1;
+			smoothProgress += (targetP - smoothProgress) * 0.085;
 
 			const cx = w / 2;
 			const cy = h / 2;
@@ -135,7 +135,7 @@
 	});
 </script>
 
-<div id="cloud" bind:this={containerEl} aria-hidden="true" class="relative h-[240svh]">
+<div id="cloud" bind:this={containerEl} aria-hidden="true" class="relative h-[340svh]">
 	<div
 		class="sticky top-0 h-[100svh] overflow-hidden"
 		style="background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, var(--bg) 72%);"

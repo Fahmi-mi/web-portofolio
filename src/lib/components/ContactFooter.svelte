@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { PROFILE } from '$lib/data/portfolio';
 	import { drawDotField, mountCanvasLoop } from '$lib/utils/canvasField';
+	import { decodeHeading } from '$lib/utils/decodeHeading';
 	import { copyEmailSafely } from '$lib/utils/interactions';
 
 	interface Props {
@@ -51,7 +52,10 @@
 	></canvas>
 
 	<div class="wrap relative z-10">
-		<h2 class="font-display mb-5 max-w-[16ch] text-[clamp(36px,6.8vw,84px)] font-extrabold text-[var(--ink)]">
+		<h2
+			use:decodeHeading
+			class="font-display mb-5 max-w-[16ch] text-[clamp(36px,6.8vw,84px)] font-extrabold text-[var(--ink)]"
+		>
 			Now you know when to trust it.
 		</h2>
 		<p class="m-0 mb-9 max-w-[56ch] text-[var(--mute)]">

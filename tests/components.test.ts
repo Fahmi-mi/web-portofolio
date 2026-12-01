@@ -12,6 +12,7 @@ import {
 	computeContinuousSceneIndex,
 	computeDecideFalseAcceptRate
 } from '../src/lib/utils/storyScenes';
+import { resolveScrambledText } from '../src/lib/utils/decodeHeading';
 import {
 	clampScrollStage,
 	computeBipartitePath,
@@ -132,5 +133,10 @@ describe('component interaction helpers', () => {
 
 		expect(computeDecideFalseAcceptRate(0)).toBeCloseTo(13.52, 2);
 		expect(computeDecideFalseAcceptRate(1)).toBeCloseTo(1.96, 2);
+
+		const mid = resolveScrambledText('Tools I use', 0.4);
+		expect(mid).toHaveLength('Tools I use'.length);
+		expect(mid[5]).toBe(' ');
+		expect(resolveScrambledText('Tools I use', 1)).toBe('Tools I use');
 	});
 });

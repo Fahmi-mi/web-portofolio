@@ -50,9 +50,9 @@
 
 .wrap {
 	width: 100%;
-	max-width: 1280px;
+	max-width: 1480px;
 	margin-inline: auto;
-	padding-inline: clamp(20px, 4vw, 48px);
+	padding-inline: clamp(20px, 4.2vw, 64px);
 }
 
 .font-display {

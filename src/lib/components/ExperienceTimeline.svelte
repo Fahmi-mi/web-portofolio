@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { clamp01 } from '$lib/utils/canvasField';
+	import { decodeHeading } from '$lib/utils/decodeHeading';
 
 	interface TimelineEntry {
 		id: string;
@@ -103,7 +104,10 @@
 
 <section id="experience" class="border-t border-[var(--line)] py-[clamp(56px,9vw,120px)]">
 	<div class="wrap">
-		<h2 class="font-display mb-8 text-[clamp(30px,4.6vw,58px)] font-extrabold text-[var(--ink)]">
+		<h2
+			use:decodeHeading
+			class="font-display mb-8 text-[clamp(30px,4.6vw,58px)] font-extrabold text-[var(--ink)]"
+		>
 			Experience &amp; honors
 		</h2>
 
