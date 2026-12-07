@@ -31,7 +31,7 @@
 			description: 'Company site with a cache fallback.',
 			links: [
 				{ label: 'Live site', href: 'https://jogjatour-borobudur.com' },
-				{ label: 'repository', href: 'https://github.com/Fahmi-mi/jogja-tour-borobudur' }
+				{ label: 'Repository', href: 'https://github.com/Fahmi-mi/jogja-tour-borobudur' }
 			]
 		},
 		{
@@ -125,10 +125,13 @@
 					</h3>
 					<p class="m-0 max-w-[62ch] text-[var(--mute)]">
 						{entry.description}
-						{#if entry.links}
-							{' '}
+					</p>
+					{#if entry.links}
+						<div class="mt-2 flex flex-wrap items-center gap-x-2 text-sm text-[var(--mute)]">
 							{#each entry.links as link, lIdx}
-								{#if lIdx > 0} and {/if}
+								{#if lIdx > 0}
+									<span>and</span>
+								{/if}
 								<a
 									href={link.href}
 									target="_blank"
@@ -137,9 +140,9 @@
 								>
 									{link.label}
 								</a>
-							{/each}.
-						{/if}
-					</p>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			{/each}
 		</div>
