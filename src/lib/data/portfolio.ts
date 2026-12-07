@@ -376,6 +376,18 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 			'Dental clinic CMS and operational REST API engineered in Laravel with automated Scramble API documentation.',
 		stack: ['PHP', 'Laravel', 'REST API', 'Scramble'],
 		repoUrl: 'https://github.com/Fahmi-mi/tentang-dental-be'
+	},
+	{
+		id: 'jogja-tour-borobudur',
+		title: 'Jogja Tour Borobudur',
+		period: 'February - March 2026',
+		category: 'swe',
+		visualVariant: 'web',
+		summary:
+			'Production tourism company website with tour pricing, inquiry endpoints, testimonial APIs, and automatic JSON cache fallback for shared-hosting reliability.',
+		stack: ['PHP', 'MySQL', 'JavaScript', 'JSON Cache Fallback', 'SEO'],
+		repoUrl: 'https://github.com/Fahmi-mi/jogja-tour-borobudur',
+		liveUrl: 'https://jogjatour-borobudur.com'
 	}
 ];
 

@@ -109,11 +109,14 @@
 			</svg>
 		{:else}
 			<svg viewBox="0 0 400 230" class="h-full w-full" role="img" aria-label={title}>
-				<rect x="40" y="28" width="320" height="174" rx="14" fill="#FFFFFF" stroke="#DCE3EE" />
-				<rect x="66" y="54" width="124" height="92" rx="10" fill="#F6F8FC" stroke="#DCE3EE" />
-				<rect x="210" y="54" width="124" height="92" rx="10" fill="#F6F8FC" stroke="#DCE3EE" />
-				<circle cx="200" cy="176" r="10" fill="#E03E22" />
-				<text x="200" y="106" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="600" fill="#2042D6">LIVE CAPTURE</text>
+				<rect x="32" y="34" width="336" height="44" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+				<rect x="32" y="92" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#2042D6" />
+				<rect x="208" y="92" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+				<rect x="32" y="154" width="336" height="42" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+				<text x="52" y="60" font-family="Figtree, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Jogja Tour Borobudur · Production Site</text>
+				<text x="52" y="120" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#2042D6">MySQL + Spam Guard</text>
+				<text x="226" y="120" font-family="JetBrains Mono, monospace" font-size="10" fill="#525E75">cache/testimoni.json</text>
+				<text x="52" y="179" font-family="JetBrains Mono, monospace" font-size="10" fill="#525E75">/send_email.php · /get_testimoni.php · sitemap.xml</text>
 			</svg>
 		{/if}
 	</div>
