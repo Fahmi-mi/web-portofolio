@@ -67,8 +67,8 @@
 			if (reducedMotion) {
 				perceiveScan = 1;
 			} else {
-				// Reveal scan sweep from 0 -> 1 progressively as Step 1 scrolls up through viewport
-				const rawScan = (vh * 0.85 - r0.top) / Math.max(1, vh * 0.72);
+				// Start scanning only once Hero exits and Perceive sits cleanly in view, sweeping 0 -> 1 over pinned dwell
+				const rawScan = (vh * 0.08 - r0.top) / Math.max(1, vh * 0.6);
 				perceiveScan = Math.max(0, Math.min(1, rawScan));
 			}
 
@@ -252,38 +252,42 @@
 				{#each STORY_STEPS as step, idx (step.id)}
 					<div
 						bind:this={stepEls[idx]}
-						class={`flex min-h-[68svh] flex-col justify-center py-8 transition-opacity duration-400 md:min-h-[84svh] ${
-							activeStepIndex === idx ? 'opacity-100' : 'opacity-28'
-						}`}
+						class={`flex flex-col justify-center py-8 transition-opacity duration-400 ${
+							idx === 0
+								? 'min-h-[82svh] md:min-h-[128svh] md:justify-start'
+								: 'min-h-[68svh] md:min-h-[84svh]'
+						} ${activeStepIndex === idx ? 'opacity-100' : 'opacity-28'}`}
 					>
-						<div class="mb-2.5 text-sm font-semibold text-[var(--acc)]">
-							{step.kicker}
+						<div class={idx === 0 ? 'md:sticky md:top-0 md:flex md:h-[92svh] md:flex-col md:justify-center' : ''}>
+							<div class="mb-2.5 text-sm font-semibold text-[var(--acc)]">
+								{step.kicker}
+							</div>
+
+							<h2 class="font-display mb-3.5 text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.02em] text-[var(--ink)]">
+								{step.title}
+							</h2>
+
+							<p class="mb-6 max-w-[44ch] text-base leading-[1.68] text-[var(--mute)]">
+								{step.body}
+							</p>
+
+							<dl class="max-w-[46ch]">
+								{#each step.metrics as metric}
+									<div class="border-t border-[var(--line)] py-3">
+										<dt class="text-xs font-medium text-[var(--mute)]">
+											{metric.label}
+										</dt>
+										<dd
+											class={`mt-0.5 text-sm font-semibold ${
+												metric.accent ? 'text-[var(--acc)]' : 'text-[var(--ink)]'
+											}`}
+										>
+											{metric.value}
+										</dd>
+									</div>
+								{/each}
+							</dl>
 						</div>
-
-						<h2 class="font-display mb-3.5 text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.02em] text-[var(--ink)]">
-							{step.title}
-						</h2>
-
-						<p class="mb-6 max-w-[44ch] text-base leading-[1.68] text-[var(--mute)]">
-							{step.body}
-						</p>
-
-						<dl class="max-w-[46ch]">
-							{#each step.metrics as metric}
-								<div class="border-t border-[var(--line)] py-3">
-									<dt class="text-xs font-medium text-[var(--mute)]">
-										{metric.label}
-									</dt>
-									<dd
-										class={`mt-0.5 text-sm font-semibold ${
-											metric.accent ? 'text-[var(--acc)]' : 'text-[var(--ink)]'
-										}`}
-									>
-										{metric.value}
-									</dd>
-								</div>
-							{/each}
-						</dl>
 					</div>
 				{/each}
 			</div>
