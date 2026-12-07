@@ -152,7 +152,7 @@ describe('component interaction helpers', () => {
 		for (const step of STORY_STEPS) {
 			expect(bundledMedia.has(step.imageSrc)).toBe(true);
 			expect(step.metrics.length).toBeGreaterThanOrEqual(2);
-			expect(step.tags.length).toBeGreaterThanOrEqual(2);
+			expect(step.kicker.length).toBeGreaterThan(0);
 		}
 		expect(JSON.stringify(STORY_STEPS)).not.toMatch(/[→↓↗←↑●•]|->|=>/);
 	});
