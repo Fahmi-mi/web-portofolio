@@ -31,15 +31,10 @@ describe('portfolio dataset & filter helpers', () => {
 		const ds = filterSecondaryProjects('ds-ai');
 		const swe = filterSecondaryProjects('swe');
 
-		expect(all).toHaveLength(5);
+		expect(all).toHaveLength(4);
 		expect(ds).toHaveLength(1);
 		expect(ds[0].id).toBe('end-to-end-ml-pipeline');
-		expect(swe.map((p) => p.id)).toEqual([
-			'glzr',
-			'trello-cli',
-			'tentang-dental-be',
-			'snapshoot'
-		]);
+		expect(swe.map((p) => p.id)).toEqual(['glzr', 'trello-cli', 'tentang-dental-be']);
 	});
 
 	it('computes verified RAGTruth conformal statistics proportionally for alpha 0.10 and 0.05', () => {

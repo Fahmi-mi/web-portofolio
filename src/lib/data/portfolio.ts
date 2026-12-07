@@ -276,6 +276,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 		period: 'November 2026',
 		category: 'ds-ai',
 		visualVariant: 'conformal',
+		media: {
+			type: 'image',
+			src: '/media/decide.webp',
+			alt: 'Conformal LLM Router Executive Overview showing Pareto frontier and RAGTruth calibration curves'
+		},
 		summary:
 			'Split conformal hallucination guardrail paired with a learned cost-quality router and semantic-cached inference gateway.',
 		highlights: [
@@ -310,6 +315,11 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 		period: 'June - September 2026',
 		category: 'ds-ai',
 		visualVariant: 'equisentinel',
+		media: {
+			type: 'image',
+			src: '/media/reason.webp',
+			alt: 'EquiSentinel architecture diagram with Go gateway, NATS JetStream, LangGraph worker, and Airflow ETL DAGs'
+		},
 		summary:
 			'Event-driven market anomaly detection and 5-stage LangGraph reasoning system backed by Go, NATS JetStream, and Airflow.',
 		highlights: [
@@ -366,18 +376,6 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 			'Dental clinic CMS and operational REST API engineered in Laravel with automated Scramble API documentation.',
 		stack: ['PHP', 'Laravel', 'REST API', 'Scramble'],
 		repoUrl: 'https://github.com/Fahmi-mi/tentang-dental-be'
-	},
-	{
-		id: 'snapshoot',
-		title: 'Snapshoot',
-		period: 'Web App',
-		category: 'swe',
-		visualVariant: 'web',
-		summary:
-			'Virtual photobooth web application deployed live for interactive browser capture and framing.',
-		stack: ['HTML', 'CSS', 'Web App'],
-		repoUrl: 'https://github.com/Fahmi-mi/snapshoot',
-		liveUrl: 'https://fahmi-mi.github.io/snapshoot/'
 	}
 ];
 

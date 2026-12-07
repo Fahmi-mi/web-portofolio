@@ -1,36 +1,79 @@
 import { PALETTE, clamp01, createSeededRng } from '$lib/utils/canvasField';
 
+export interface StoryMetric {
+	label: string;
+	value: string;
+	accent?: boolean;
+}
+
 export interface StoryStepItem {
 	id: 'perceive' | 'read' | 'reason' | 'decide';
+	kicker: string;
 	title: string;
 	body: string;
 	caption: string;
+	imageSrc: string;
+	imageAlt: string;
+	surfaceBg: string;
+	metrics: StoryMetric[];
 }
 
 export const STORY_STEPS: StoryStepItem[] = [
 	{
 		id: 'perceive',
+		kicker: 'Perceive',
 		title: 'Raw signal comes in.',
-		body: 'Messy pixels, rows, and text become something a model can use.',
-		caption: 'Perceive: vision (illustration)'
+		body: 'Unstructured frames, sensor ticks, and ragged CSVs start noisy. Ingestion turns raw inputs into typed observations with spatial and schema bounds before any downstream model runs.',
+		caption: 'Computer vision detection sweep over real field footage',
+		imageSrc: '/media/perceive.webp',
+		imageAlt: 'Construction workers detected incrementally on scroll with bounding boxes on helmet, vest, and person regions',
+		surfaceBg: '#0F172A',
+		metrics: [
+			{ label: 'Input shapes', value: 'Frames, market ticks, tabular logs' },
+			{ label: 'Output contract', value: 'Typed events + bounding confidence', accent: true }
+		]
 	},
 	{
 		id: 'read',
+		kicker: 'Read',
 		title: 'Context decides what matters.',
-		body: 'Models weigh some words more than others. I use that in my LLM router and semantic cache.',
-		caption: 'Read: attention (illustration)'
+		body: 'Before paying frontier-model latency, the router checks NLI entailment, contradiction, FAISS semantic similarity, and entity overlap to verify when a fast Tier-1 model is safe.',
+		caption: 'Conformal LLM Router: Live Query & Risk Playground',
+		imageSrc: '/media/read.webp',
+		imageAlt: 'Conformal LLM Router Live Playground evaluating 97.2% NLI entailment and 0.825 cosine similarity for Tier-1 routing',
+		surfaceBg: '#F7F3EB',
+		metrics: [
+			{ label: 'Grounding telemetry', value: '97.2% NLI entailment · 0.825 cosine', accent: true },
+			{ label: 'Routing decision', value: 'PASS Tier-1 Groq · Risk 0.1889 < 0.2956' }
+		]
 	},
 	{
 		id: 'reason',
+		kicker: 'Reason',
 		title: 'Signals travel through layers.',
-		body: 'Real systems are pipelines. EquiSentinel runs events through Go, NATS, and a 5-stage LangGraph agent.',
-		caption: 'Reason: a network (illustration)'
+		body: 'Real reliability lives in system boundaries. EquiSentinel streams anomalies from Go publishers through NATS JetStream and TimescaleDB into a 5-stage LangGraph worker and 4 Airflow DAGs.',
+		caption: 'EquiSentinel system architecture: Go, NATS, Airflow, and LangGraph',
+		imageSrc: '/media/reason.webp',
+		imageAlt: 'EquiSentinel architecture diagram connecting Simulator, NATS JetStream, TimescaleDB, Go Gateway, 5-stage LangGraph AI worker, Airflow ETL DAGs, and SvelteKit UI',
+		surfaceBg: '#FFFFFF',
+		metrics: [
+			{ label: 'Event streaming', value: 'Go Gateway + NATS JetStream (Protobuf)' },
+			{ label: 'Agent & ETL', value: '5-stage LangGraph + 4 Airflow DAGs', accent: true }
+		]
 	},
 	{
 		id: 'decide',
+		kicker: 'Decide',
 		title: 'Only accept what is calibrated.',
-		body: 'A conformal guardrail sets the threshold. On RAGTruth, false-accepts fell from 13.52% to 1.96%.',
-		caption: 'Decide: calibration (points illustrative)'
+		body: 'A split conformal guardrail sets the empirical acceptance cutoff from calibration data rather than ad-hoc thresholds. On RAGTruth false-accepts fell from 13.52% to 1.96% while preserving 96.14% frontier quality.',
+		caption: 'Conformal LLM Router: Executive Overview & Risk Calibration ledger',
+		imageSrc: '/media/decide.webp',
+		imageAlt: 'Conformal LLM Router Executive Overview showing Pareto frontier and RAGTruth calibration curve',
+		surfaceBg: '#F7F3EB',
+		metrics: [
+			{ label: 'RAGTruth (n=2,700)', value: 'False-accept 13.52% down to 1.96%', accent: true },
+			{ label: 'RouterBench (n=7,214)', value: '96.14% frontier quality · 8.50% saved' }
+		]
 	}
 ];
 
