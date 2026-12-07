@@ -7,16 +7,37 @@
 		renderStoryScene
 	} from '$lib/utils/storyScenes';
 
+	interface VisionBox {
+		label: string;
+		score: string;
+		x: number;
+		y: number;
+		w: number;
+		h: number;
+		hot?: boolean;
+	}
+
+	// Normalized to the 1600x1060 perceive.webp frame over the 4 workers
+	const PERCEIVE_BOXES: VisionBox[] = [
+		{ label: 'vest · person', score: '0.94', x: 7, y: 27, w: 28, h: 43, hot: true },
+		{ label: 'helmet · worker', score: '0.91', x: 35, y: 24, w: 18, h: 45 },
+		{ label: 'person', score: '0.89', x: 54, y: 40, w: 18, h: 29 },
+		{ label: 'helmet · vest', score: '0.92', x: 77, y: 25, w: 18, h: 44, hot: true }
+	];
+
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
 	let stepEls: HTMLElement[] = [];
 	let continuousG = $state(0);
 	let activeStepIndex = $state(0);
+	let perceiveScan = $state(0);
+	let interactiveDecide = $state(false);
 	let dragRatio = $state<number | null>(null);
 	let dragAnchorG = 0;
 	let isDragging = false;
 	let loopCtrl: { triggerStaticFrame: () => void; destroy: () => void } | null = null;
 
-	const currentCaption = $derived(STORY_STEPS[activeStepIndex]?.caption ?? STORY_STEPS[0].caption);
+	const currentStep = $derived(STORY_STEPS[activeStepIndex] ?? STORY_STEPS[0]);
+	const scanActive = $derived(perceiveScan > 0.05 && perceiveScan < 0.99);
 
 	function updateDragFromEvent(e: PointerEvent) {
 		if (!canvasEl) return;
@@ -28,7 +49,9 @@
 	}
 
 	onMount(() => {
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		let rafPending = false;
+
 		const syncScene = () => {
 			rafPending = false;
 			const s0 = stepEls[0];
@@ -36,9 +59,19 @@
 			if (!s0 || !s1) return;
 			const r0 = s0.getBoundingClientRect();
 			const r1 = s1.getBoundingClientRect();
-			const refY = window.innerWidth <= 820 ? window.innerHeight * 0.75 : window.innerHeight * 0.5;
+			const vh = window.innerHeight || 900;
+			const refY = window.innerWidth <= 820 ? vh * 0.75 : vh * 0.5;
 			continuousG = computeContinuousSceneIndex(refY, r0.top + r0.height / 2, r1.top + r1.height / 2);
 			activeStepIndex = Math.min(3, Math.floor(continuousG));
+
+			if (reducedMotion) {
+				perceiveScan = 1;
+			} else {
+				// Start after Perceive enters completely and sweep 0 -> 1 smoothly across its prolonged dwell
+				const rawScan = (vh * 0.05 - r0.top) / Math.max(1, vh * 0.9);
+				perceiveScan = Math.max(0, Math.min(1, rawScan));
+			}
+
 			if (activeStepIndex < 3 || Math.abs(continuousG - dragAnchorG) > 0.2) {
 				dragRatio = null;
 			}
@@ -55,7 +88,7 @@
 		if (canvasEl) {
 			const canvas = canvasEl;
 			loopCtrl = mountCanvasLoop(canvas, (ctx, w, h, t) => {
-				renderStoryScene(ctx, w, h, t, continuousG, dragRatio);
+				renderStoryScene(ctx, w, h, t, 3.85, dragRatio);
 			});
 		}
 
@@ -73,52 +106,186 @@
 
 <section id="story" class="border-t border-[var(--line)]">
 	<div class="wrap">
-		<div class="story-grid relative grid grid-cols-1 gap-0 md:grid-cols-[1.15fr_0.85fr] md:gap-[clamp(20px,4vw,56px)]">
-			<div class="stage-wrap sticky top-0 z-10 flex h-[50svh] items-center bg-gradient-to-b from-[var(--bg)] via-[var(--bg)]/95 to-transparent py-2 md:z-auto md:h-[100svh] md:bg-none md:py-0">
-				<div class="relative h-full w-full overflow-hidden rounded-[18px] border border-[var(--line)] bg-[var(--surf)] md:h-[min(76svh,640px)] md:rounded-[24px]">
-					<canvas
-						bind:this={canvasEl}
-						aria-label="Animated scene that changes as you scroll: vision, language, a neural network, and a calibration threshold"
-						class="block h-full w-full touch-pan-y"
-						class:cursor-ew-resize={activeStepIndex === 3}
-						onpointerdown={(e) => {
-							if (activeStepIndex !== 3) return;
-							isDragging = true;
-							try {
-								e.currentTarget.setPointerCapture(e.pointerId);
-							} catch {}
-							updateDragFromEvent(e);
-						}}
-						onpointermove={(e) => {
-							if (isDragging) updateDragFromEvent(e);
-						}}
-						onpointerup={() => {
-							isDragging = false;
-						}}
-						onpointercancel={() => {
-							isDragging = false;
-						}}
-					></canvas>
-					<span class="pointer-events-none absolute bottom-3.5 left-4 font-sans text-[13px] font-semibold text-[var(--mute)]">
-						{currentCaption}
-					</span>
+		<div class="story-grid relative grid grid-cols-1 gap-0 md:grid-cols-[1.32fr_0.68fr] md:gap-[clamp(24px,4vw,56px)]">
+			<div class="stage-wrap sticky top-0 z-10 flex h-[52svh] flex-col justify-center bg-gradient-to-b from-[var(--bg)] via-[var(--bg)]/95 to-transparent py-2 md:z-auto md:h-[100svh] md:bg-none md:py-0">
+				<div
+					class="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[var(--line)] shadow-[0_18px_46px_-30px_rgba(15,23,42,0.16)] md:max-h-[72svh] md:rounded-[22px]"
+					style="background-color: {currentStep.surfaceBg};"
+				>
+					{#each STORY_STEPS as step, idx (step.id)}
+						<div
+							class={`absolute inset-0 flex items-center justify-center transition-opacity duration-400 ${
+								activeStepIndex === idx ? 'opacity-100' : 'pointer-events-none opacity-0'
+							}`}
+						>
+							{#if step.id === 'perceive'}
+								<img
+									src={step.imageSrc}
+									alt={step.imageAlt}
+									class="block h-full w-full object-cover"
+								/>
+								<!-- Detections remain hidden at start and reveal incrementally as scroll scan passes -->
+								<svg
+									viewBox="0 0 100 100"
+									preserveAspectRatio="none"
+									aria-hidden="true"
+									class="pointer-events-none absolute inset-0 h-full w-full"
+								>
+									{#if scanActive}
+										<defs>
+											<linearGradient id="story-scan-fade" x1="1" y1="0" x2="0" y2="0">
+												<stop offset="0%" stop-color="#2042D6" stop-opacity="0.18" />
+												<stop offset="100%" stop-color="#2042D6" stop-opacity="0" />
+											</linearGradient>
+										</defs>
+										<rect
+											x={Math.max(0, perceiveScan * 100 - 12)}
+											y="0"
+											width={Math.min(12, perceiveScan * 100)}
+											height="100"
+											fill="url(#story-scan-fade)"
+										/>
+										<line
+											x1={perceiveScan * 100}
+											y1="0"
+											x2={perceiveScan * 100}
+											y2="100"
+											stroke="#2042D6"
+											stroke-width="0.45"
+											stroke-opacity="0.9"
+										/>
+									{/if}
+									{#each PERCEIVE_BOXES as box}
+										{@const c = box.hot ? '#E03E22' : '#2042D6'}
+										{@const revealed = perceiveScan * 100 >= box.x + box.w * 0.45}
+										<rect
+											x={box.x}
+											y={box.y}
+											width={box.w}
+											height={box.h}
+											fill={c}
+											fill-opacity="0.08"
+											stroke={c}
+											stroke-width="0.38"
+											class="transition-opacity duration-200"
+											style="opacity: {revealed ? 1 : 0};"
+										/>
+									{/each}
+								</svg>
+								{#each PERCEIVE_BOXES as box}
+									{@const revealed = perceiveScan * 100 >= box.x + box.w * 0.45}
+									<span
+										class={`pointer-events-none absolute -translate-y-full px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white transition-opacity duration-200 ${
+											box.hot ? 'bg-[var(--hot)]' : 'bg-[var(--acc)]'
+										} ${revealed ? 'opacity-100' : 'opacity-0'}`}
+										style="left: {box.x}%; top: {box.y}%;"
+									>
+										{box.label} {box.score}
+									</span>
+								{/each}
+							{:else}
+								<img
+									src={step.imageSrc}
+									alt={step.imageAlt}
+									loading="lazy"
+									class={`h-full w-full object-contain ${step.id === 'reason' ? 'p-1.5 md:p-2' : 'p-1'}`}
+								/>
+							{/if}
+						</div>
+					{/each}
+
+					<!-- Interactive Decide threshold simulator mounted permanently for stable canvas dimensions -->
+					<div
+						class={`absolute inset-0 bg-[var(--surf)] transition-opacity duration-300 ${
+							activeStepIndex === 3 && interactiveDecide
+								? 'opacity-100 pointer-events-auto'
+								: 'opacity-0 pointer-events-none'
+						}`}
+					>
+						<canvas
+							bind:this={canvasEl}
+							aria-label="Interactive calibration threshold chart: drag vertically to explore accepted predictions"
+							class="block h-full w-full cursor-ew-resize touch-pan-y"
+							onpointerdown={(e) => {
+								if (activeStepIndex !== 3 || !interactiveDecide) return;
+								isDragging = true;
+								try {
+									e.currentTarget.setPointerCapture(e.pointerId);
+								} catch {}
+								updateDragFromEvent(e);
+							}}
+							onpointermove={(e) => {
+								if (isDragging) updateDragFromEvent(e);
+							}}
+							onpointerup={() => {
+								isDragging = false;
+							}}
+							onpointercancel={() => {
+								isDragging = false;
+							}}
+						></canvas>
+					</div>
+
+					{#if activeStepIndex === 3}
+						<button
+							type="button"
+							onclick={() => {
+								interactiveDecide = !interactiveDecide;
+								loopCtrl?.triggerStaticFrame();
+							}}
+							class="absolute bottom-3 right-3 z-10 cursor-pointer rounded-full border border-[var(--line)] bg-[var(--surf)]/95 px-3 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+						>
+							{interactiveDecide ? 'Show real dashboard' : 'Drag threshold'}
+						</button>
+					{/if}
 				</div>
+
+				<p class="mt-2.5 hidden text-xs font-medium text-[var(--mute)] md:block">
+					{activeStepIndex === 3 && interactiveDecide
+						? 'Interactive calibration curve: drag the threshold line left or right'
+						: currentStep.caption}
+				</p>
 			</div>
 
-			<div class="-mt-[8svh] pb-[10vh] pt-[46svh] md:mt-0 md:pt-0">
+			<!-- Editorial right column: equal prolonged dwell per step so tempo stays even and copy stays readable -->
+			<div class="-mt-[4svh] pb-[10vh] pt-[44svh] md:mt-0 md:py-[6vh]">
 				{#each STORY_STEPS as step, idx (step.id)}
 					<div
 						bind:this={stepEls[idx]}
-						class={`flex min-h-[70svh] flex-col justify-center transition-opacity duration-400 md:min-h-[100svh] ${
+						class={`flex min-h-[82svh] flex-col justify-center py-8 transition-opacity duration-400 md:min-h-[165svh] md:justify-start ${
 							activeStepIndex === idx ? 'opacity-100' : 'opacity-28'
 						}`}
 					>
-						<h2 class="font-display mb-3.5 text-[clamp(30px,3.8vw,48px)] font-bold text-[var(--ink)]">
-							{step.title}
-						</h2>
-						<p class="m-0 max-w-[44ch] text-[var(--mute)]">
-							{step.body}
-						</p>
+						<div class="md:sticky md:top-0 md:flex md:h-[94svh] md:flex-col md:justify-center">
+							<div class="mb-2.5 text-sm font-semibold text-[var(--acc)]">
+								{step.kicker}
+							</div>
+
+							<h2 class="font-display mb-3.5 text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.02em] text-[var(--ink)]">
+								{step.title}
+							</h2>
+
+							<p class="mb-6 max-w-[44ch] text-base leading-[1.68] text-[var(--mute)]">
+								{step.body}
+							</p>
+
+							<dl class="max-w-[46ch]">
+								{#each step.metrics as metric}
+									<div class="border-t border-[var(--line)] py-3">
+										<dt class="text-xs font-medium text-[var(--mute)]">
+											{metric.label}
+										</dt>
+										<dd
+											class={`mt-0.5 text-sm font-semibold ${
+												metric.accent ? 'text-[var(--acc)]' : 'text-[var(--ink)]'
+											}`}
+										>
+											{metric.value}
+										</dd>
+									</div>
+								{/each}
+							</dl>
+						</div>
 					</div>
 				{/each}
 			</div>

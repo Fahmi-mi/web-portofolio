@@ -114,20 +114,6 @@
 			highlights: [],
 			stack: SECONDARY_PROJECTS[2].stack,
 			repoUrl: SECONDARY_PROJECTS[2].repoUrl
-		},
-		{
-			id: SECONDARY_PROJECTS[4].id,
-			title: SECONDARY_PROJECTS[4].title,
-			categoryLabel: 'Software Eng',
-			visualVariant: SECONDARY_PROJECTS[4].visualVariant,
-			media: SECONDARY_PROJECTS[4].media,
-			shortDesc: 'Virtual photobooth in the browser.',
-			fullSummary: SECONDARY_PROJECTS[4].summary,
-			metaTail: 'Live web app.',
-			highlights: [],
-			stack: SECONDARY_PROJECTS[4].stack,
-			repoUrl: SECONDARY_PROJECTS[4].repoUrl,
-			liveUrl: SECONDARY_PROJECTS[4].liveUrl
 		}
 	];
 
