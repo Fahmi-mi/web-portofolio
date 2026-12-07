@@ -22,7 +22,8 @@
 			id: 'localive',
 			date: 'Jul 2026, freelance',
 			title: 'Localive Tourist Village Platform',
-			description: 'Bilingual CMS with role-based access.'
+			description: 'Bilingual CMS with role-based access.',
+			links: [{ label: 'Repository', href: 'https://github.com/Fahmi-mi/localive-be' }]
 		},
 		{
 			id: 'jogja-tour',
