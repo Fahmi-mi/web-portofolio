@@ -38,6 +38,7 @@ export interface ProjectMediaSpec {
 	src: string;
 	poster?: string;
 	alt: string;
+	fit?: 'cover' | 'contain';
 }
 
 export interface FeaturedProject {
@@ -59,7 +60,7 @@ export interface SecondaryProject {
 	title: string;
 	period: string;
 	category: ProjectCategory;
-	visualVariant: 'tabular' | 'glzr' | 'trello' | 'api' | 'web';
+	visualVariant: 'tabular' | 'glzr' | 'trello' | 'api' | 'web' | 'localive';
 	media?: ProjectMediaSpec;
 	summary: string;
 	stack: string[];
@@ -345,6 +346,23 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 		repoUrl: 'https://github.com/Fahmi-mi/end-to-end-ml-pipeline'
 	},
 	{
+		id: 'simovis',
+		title: 'Simovis (PPE Detection)',
+		period: 'AI Engineering',
+		category: 'ds-ai',
+		visualVariant: 'tabular',
+		media: {
+			type: 'image',
+			src: '/media/perceive.webp',
+			alt: 'Construction workers inspected for safety helmets and vests in Simovis computer vision pipeline',
+			fit: 'cover'
+		},
+		summary:
+			'YOLOv11m PPE detection evaluation, dataset diagnostics, and accelerated backend video inference pipeline for construction safety monitoring.',
+		stack: ['Python', 'YOLOv11m', 'Computer Vision', 'Video Pipeline', 'Evaluation'],
+		repoUrl: 'https://github.com/PMLD-14-APD'
+	},
+	{
 		id: 'glzr',
 		title: 'Glzr',
 		period: 'Open Source',
@@ -388,6 +406,17 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 		stack: ['PHP', 'MySQL', 'JavaScript', 'JSON Cache Fallback', 'SEO'],
 		repoUrl: 'https://github.com/Fahmi-mi/jogja-tour-borobudur',
 		liveUrl: 'https://jogjatour-borobudur.com'
+	},
+	{
+		id: 'localive-be',
+		title: 'Localive Backend',
+		period: 'July 2026',
+		category: 'swe',
+		visualVariant: 'localive',
+		summary:
+			'Laravel REST API powering a bilingual (ID/EN) tourist-village CMS with draft/publish workflows, RBAC, and automated shared-hosting image optimization.',
+		stack: ['PHP', 'Laravel', 'REST API', 'RBAC', 'Image Pipeline'],
+		repoUrl: 'https://github.com/Fahmi-mi/localive-be'
 	}
 ];
 
@@ -412,7 +441,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
 			'Built and deployed a production Laravel REST API powering a bilingual (ID/EN) CMS with draft/publish workflows and role-based access control (RBAC).',
 			'Engineered an automated image optimization pipeline tailored for shared-hosting constraints to ensure reliable media delivery in production.'
 		],
-		stack: ['Laravel', 'REST API', 'RBAC', 'Bilingual CMS', 'Media Pipeline']
+		stack: ['Laravel', 'REST API', 'RBAC', 'Bilingual CMS', 'Media Pipeline'],
+		repoUrl: 'https://github.com/Fahmi-mi/localive-be'
 	},
 	{
 		organization: 'Jogja Tour Borobudur',

@@ -31,14 +31,15 @@ describe('portfolio dataset & filter helpers', () => {
 		const ds = filterSecondaryProjects('ds-ai');
 		const swe = filterSecondaryProjects('swe');
 
-		expect(all).toHaveLength(5);
-		expect(ds).toHaveLength(1);
-		expect(ds[0].id).toBe('end-to-end-ml-pipeline');
+		expect(all).toHaveLength(7);
+		expect(ds).toHaveLength(2);
+		expect(ds.map((p) => p.id)).toEqual(['end-to-end-ml-pipeline', 'simovis']);
 		expect(swe.map((p) => p.id)).toEqual([
 			'glzr',
 			'trello-cli',
 			'tentang-dental-be',
-			'jogja-tour-borobudur'
+			'jogja-tour-borobudur',
+			'localive-be'
 		]);
 	});
 
