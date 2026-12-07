@@ -1,36 +1,94 @@
 import { PALETTE, clamp01, createSeededRng } from '$lib/utils/canvasField';
 
+export interface StoryMetric {
+	label: string;
+	value: string;
+	accent?: boolean;
+}
+
 export interface StoryStepItem {
 	id: 'perceive' | 'read' | 'reason' | 'decide';
+	indexLabel: string;
+	eyebrow: string;
+	statusChip: string;
 	title: string;
 	body: string;
 	caption: string;
+	imageSrc: string;
+	imageAlt: string;
+	surfaceBg: string;
+	metrics: StoryMetric[];
+	tags: string[];
 }
 
 export const STORY_STEPS: StoryStepItem[] = [
 	{
 		id: 'perceive',
+		indexLabel: '01 / 04',
+		eyebrow: 'Perceive · Signal Ingestion',
+		statusChip: '4 detections · PPE & person bounds',
 		title: 'Raw signal comes in.',
-		body: 'Messy pixels, rows, and text become something a model can use.',
-		caption: 'Perceive: vision (illustration)'
+		body: 'Unstructured frames, sensor ticks, and ragged CSVs are noisy by default. The ingestion layer turns raw pixels and stream payloads into typed observations with calibrated spatial and structural bounds.',
+		caption: 'Computer vision detection pass over real field footage',
+		imageSrc: '/media/perceive.webp',
+		imageAlt: 'Construction workers detected with corner brackets on helmet, vest, and person regions',
+		surfaceBg: '#FFFFFF',
+		metrics: [
+			{ label: 'Input shapes', value: 'Frames, ticks, tabular logs' },
+			{ label: 'Normalized output', value: 'Typed events + bbox confidence', accent: true }
+		],
+		tags: ['Detection bounds', 'Schema validation', 'Protobuf / Parquet']
 	},
 	{
 		id: 'read',
+		indexLabel: '02 / 04',
+		eyebrow: 'Read · Grounding & Cost Routing',
+		statusChip: 'Risk 0.1889 < tau 0.2956 · PASS',
 		title: 'Context decides what matters.',
-		body: 'Models weigh some words more than others. I use that in my LLM router and semantic cache.',
-		caption: 'Read: attention (illustration)'
+		body: 'Before paying frontier-model latency, the gateway checks grounding evidence across NLI entailment, contradiction, FAISS semantic similarity, and entity overlap to score whether a Tier-1 model is safe.',
+		caption: 'Conformal LLM Router: Live Query & Risk Playground telemetry',
+		imageSrc: '/media/read.webp',
+		imageAlt: 'Conformal LLM Router Live Playground evaluating NLI entailment 97.2%, cosine similarity 0.825, and routing to Tier-1 Groq',
+		surfaceBg: '#F6F5F0',
+		metrics: [
+			{ label: 'Grounded signal', value: '97.2% NLI entailment · 0.825 cosine', accent: true },
+			{ label: 'Routed tier', value: 'Tier-1 Groq at $0.00002 / query' }
+		],
+		tags: ['FAISS cache', 'MAPIE risk score', 'FastAPI gateway']
 	},
 	{
 		id: 'reason',
+		indexLabel: '03 / 04',
+		eyebrow: 'Reason · Distributed Runtime',
+		statusChip: 'Go + NATS · 5-stage LangGraph',
 		title: 'Signals travel through layers.',
-		body: 'Real systems are pipelines. EquiSentinel runs events through Go, NATS, and a 5-stage LangGraph agent.',
-		caption: 'Reason: a network (illustration)'
+		body: 'Real reliability lives in system boundaries. EquiSentinel streams anomalies from Go publishers through NATS JetStream and TimescaleDB into a 5-stage LangGraph worker and 4 scheduled Airflow DAGs.',
+		caption: 'EquiSentinel full system topology: Go, NATS, Airflow, and LangGraph',
+		imageSrc: '/media/reason.webp',
+		imageAlt: 'EquiSentinel architecture diagram connecting Simulator, NATS JetStream, TimescaleDB, Go Gateway, 5-stage LangGraph AI worker, Airflow ETL DAGs, and SvelteKit UI',
+		surfaceBg: '#FFFFFF',
+		metrics: [
+			{ label: 'Streaming core', value: 'Go Gateway + NATS JetStream' },
+			{ label: 'Reasoning & ETL', value: '5-stage LangGraph + 4 Airflow DAGs', accent: true }
+		],
+		tags: ['TimescaleDB', 'Redis 5m cache', 'SvelteKit WebSocket']
 	},
 	{
 		id: 'decide',
+		indexLabel: '04 / 04',
+		eyebrow: 'Decide · Calibrated Guardrails',
+		statusChip: 'RAGTruth FAR 4.15% at alpha=0.10',
 		title: 'Only accept what is calibrated.',
-		body: 'A conformal guardrail sets the threshold. On RAGTruth, false-accepts fell from 13.52% to 1.96%.',
-		caption: 'Decide: calibration (points illustrative)'
+		body: 'A split conformal guardrail sets the empirical acceptance cutoff from data instead of guesswork. On RAGTruth false-accepts fell from 13.52% to 1.96% (alpha=0.05), while RouterBench kept 96.14% frontier quality.',
+		caption: 'Conformal LLM Router: Executive Overview & Risk Calibration ledger',
+		imageSrc: '/media/decide.webp',
+		imageAlt: 'Conformal LLM Router Executive Overview showing Pareto Cost-Quality Frontier and RAGTruth conformal calibration curve',
+		surfaceBg: '#F6F5F0',
+		metrics: [
+			{ label: 'RAGTruth (n=2,700)', value: 'False-accept 13.52% down to 1.96%', accent: true },
+			{ label: 'RouterBench (n=7,214)', value: '96.14% quality · 8.50% saved' }
+		],
+		tags: ['Split conformal', 'Audit ledger', 'Controlled abstention']
 	}
 ];
 

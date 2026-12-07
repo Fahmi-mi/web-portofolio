@@ -22,7 +22,7 @@
 		class="h-full w-full object-cover"
 	></video>
 {:else if media?.type === 'image'}
-	<img src={media.src} alt={media.alt} loading="lazy" class="h-full w-full object-cover" />
+	<img src={media.src} alt={media.alt} loading="lazy" class="h-full w-full bg-[var(--surf)] object-contain p-2" />
 {:else}
 	<!-- Crisp light instrumentation preview aligned with the uncertainty-to-confidence palette -->
 	<div class="flex h-full w-full items-center justify-center bg-[var(--bg)] p-6">

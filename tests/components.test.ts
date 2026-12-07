@@ -9,6 +9,7 @@ import {
 	rotatePoint3D
 } from '../src/lib/utils/graph3d';
 import {
+	STORY_STEPS,
 	computeContinuousSceneIndex,
 	computeDecideFalseAcceptRate
 } from '../src/lib/utils/storyScenes';
@@ -143,5 +144,16 @@ describe('component interaction helpers', () => {
 		expect(computeScrubWordCount(900, 120, 1000, 16)).toBe(0);
 		expect(computeScrubWordCount(540, 120, 1000, 16)).toBe(8);
 		expect(computeScrubWordCount(200, 120, 1000, 16)).toBe(16);
+
+		const bundledMedia = new Set(
+			Object.keys(import.meta.glob('../static/media/*')).map((p) => p.replace('../static', ''))
+		);
+		expect(STORY_STEPS).toHaveLength(4);
+		for (const step of STORY_STEPS) {
+			expect(bundledMedia.has(step.imageSrc)).toBe(true);
+			expect(step.metrics.length).toBeGreaterThanOrEqual(2);
+			expect(step.tags.length).toBeGreaterThanOrEqual(2);
+		}
+		expect(JSON.stringify(STORY_STEPS)).not.toMatch(/[→↓↗←↑●•]|->|=>/);
 	});
 });
