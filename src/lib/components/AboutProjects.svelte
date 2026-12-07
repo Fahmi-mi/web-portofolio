@@ -9,7 +9,7 @@
 		id: string;
 		title: string;
 		categoryLabel: 'Data Science & AI' | 'Software Eng';
-		visualVariant: 'conformal' | 'causal' | 'equisentinel' | 'tabular' | 'glzr' | 'trello' | 'api' | 'web';
+		visualVariant: 'conformal' | 'causal' | 'equisentinel' | 'tabular' | 'glzr' | 'trello' | 'api' | 'web' | 'localive';
 		media?: ProjectMediaSpec;
 		shortDesc: string;
 		fullSummary: string;
@@ -77,17 +77,22 @@
 			repoUrl: SECONDARY_PROJECTS[0].repoUrl
 		},
 		{
-			id: SECONDARY_PROJECTS[3].id,
-			title: SECONDARY_PROJECTS[3].title,
-			categoryLabel: 'Software Eng',
-			visualVariant: SECONDARY_PROJECTS[3].visualVariant,
-			media: SECONDARY_PROJECTS[3].media,
-			shortDesc: 'Clinic CMS and REST API.',
-			fullSummary: SECONDARY_PROJECTS[3].summary,
-			metaTail: 'Laravel.',
-			highlights: [],
-			stack: SECONDARY_PROJECTS[3].stack,
-			repoUrl: SECONDARY_PROJECTS[3].repoUrl
+			id: SECONDARY_PROJECTS[1].id,
+			title: SECONDARY_PROJECTS[1].title,
+			categoryLabel: 'Data Science & AI',
+			visualVariant: SECONDARY_PROJECTS[1].visualVariant,
+			media: SECONDARY_PROJECTS[1].media,
+			shortDesc: 'YOLOv11m PPE detection analysis and accelerated video pipeline.',
+			fullSummary: SECONDARY_PROJECTS[1].summary,
+			metricHighlight: 'YOLOv11m',
+			metaTail: ' benchmarked for PPE video accuracy & speed.',
+			highlights: [
+				'Audited recorded construction-site video datasets across person, helmet, and vest classes to diagnose occlusion and small-object failure modes.',
+				'Selected YOLOv11m via accuracy-vs-latency analysis and led post-evaluation dataset and threshold improvements.',
+				'Contributed to the Python detection pipeline integrated with the backend service for faster, higher-accuracy field video inference.'
+			],
+			stack: SECONDARY_PROJECTS[1].stack,
+			repoUrl: SECONDARY_PROJECTS[1].repoUrl
 		},
 		{
 			id: SECONDARY_PROJECTS[4].id,
@@ -95,29 +100,45 @@
 			categoryLabel: 'Software Eng',
 			visualVariant: SECONDARY_PROJECTS[4].visualVariant,
 			media: SECONDARY_PROJECTS[4].media,
-			shortDesc: 'Company website with MySQL persistence and JSON cache fallback.',
+			shortDesc: 'Clinic CMS and REST API.',
 			fullSummary: SECONDARY_PROJECTS[4].summary,
+			metaTail: 'Laravel.',
+			highlights: [],
+			stack: SECONDARY_PROJECTS[4].stack,
+			repoUrl: SECONDARY_PROJECTS[4].repoUrl
+		},
+		{
+			id: SECONDARY_PROJECTS[5].id,
+			title: SECONDARY_PROJECTS[5].title,
+			categoryLabel: 'Software Eng',
+			visualVariant: SECONDARY_PROJECTS[5].visualVariant,
+			media: SECONDARY_PROJECTS[5].media,
+			shortDesc: 'Company website with MySQL persistence and JSON cache fallback.',
+			fullSummary: SECONDARY_PROJECTS[5].summary,
 			metaTail: 'PHP, MySQL, Live Site.',
 			highlights: [
 				'Shipped tour package pricing, destination showcases, email inquiry handling (send_email.php), and testimonial APIs (get_testimoni.php, post_testimoni.php).',
 				'Built MySQL persistence with spam protection and automatic JSON cache fallback (cache/testimoni.json), plus sitemap.xml and robots.txt SEO.'
 			],
-			stack: SECONDARY_PROJECTS[4].stack,
-			repoUrl: SECONDARY_PROJECTS[4].repoUrl,
-			liveUrl: SECONDARY_PROJECTS[4].liveUrl
+			stack: SECONDARY_PROJECTS[5].stack,
+			repoUrl: SECONDARY_PROJECTS[5].repoUrl,
+			liveUrl: SECONDARY_PROJECTS[5].liveUrl
 		},
 		{
-			id: SECONDARY_PROJECTS[1].id,
-			title: SECONDARY_PROJECTS[1].title,
+			id: SECONDARY_PROJECTS[6].id,
+			title: SECONDARY_PROJECTS[6].title,
 			categoryLabel: 'Software Eng',
-			visualVariant: SECONDARY_PROJECTS[1].visualVariant,
-			media: SECONDARY_PROJECTS[1].media,
-			shortDesc: 'Terminal-first dev workspace.',
-			fullSummary: SECONDARY_PROJECTS[1].summary,
-			metaTail: 'Svelte.',
-			highlights: [],
-			stack: SECONDARY_PROJECTS[1].stack,
-			repoUrl: SECONDARY_PROJECTS[1].repoUrl
+			visualVariant: SECONDARY_PROJECTS[6].visualVariant,
+			media: SECONDARY_PROJECTS[6].media,
+			shortDesc: 'Bilingual CMS REST API, RBAC workflows, and automated media optimization.',
+			fullSummary: SECONDARY_PROJECTS[6].summary,
+			metaTail: 'PHP, Laravel, RBAC.',
+			highlights: [
+				'Built and deployed a production Laravel REST API powering a bilingual (ID/EN) tourist-village CMS with draft/publish workflows and role-based access control.',
+				'Engineered an automated image optimization pipeline tailored for shared-hosting constraints to ensure fast media delivery.'
+			],
+			stack: SECONDARY_PROJECTS[6].stack,
+			repoUrl: SECONDARY_PROJECTS[6].repoUrl
 		},
 		{
 			id: SECONDARY_PROJECTS[2].id,
@@ -125,12 +146,25 @@
 			categoryLabel: 'Software Eng',
 			visualVariant: SECONDARY_PROJECTS[2].visualVariant,
 			media: SECONDARY_PROJECTS[2].media,
-			shortDesc: 'Trello from the keyboard.',
+			shortDesc: 'Terminal-first dev workspace.',
 			fullSummary: SECONDARY_PROJECTS[2].summary,
-			metaTail: 'Terminal UI.',
+			metaTail: 'Svelte.',
 			highlights: [],
 			stack: SECONDARY_PROJECTS[2].stack,
 			repoUrl: SECONDARY_PROJECTS[2].repoUrl
+		},
+		{
+			id: SECONDARY_PROJECTS[3].id,
+			title: SECONDARY_PROJECTS[3].title,
+			categoryLabel: 'Software Eng',
+			visualVariant: SECONDARY_PROJECTS[3].visualVariant,
+			media: SECONDARY_PROJECTS[3].media,
+			shortDesc: 'Trello from the keyboard.',
+			fullSummary: SECONDARY_PROJECTS[3].summary,
+			metaTail: 'Terminal UI.',
+			highlights: [],
+			stack: SECONDARY_PROJECTS[3].stack,
+			repoUrl: SECONDARY_PROJECTS[3].repoUrl
 		}
 	];
 

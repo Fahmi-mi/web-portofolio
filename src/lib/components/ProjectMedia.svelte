@@ -2,7 +2,7 @@
 	import type { ProjectMediaSpec } from '$lib/data/portfolio';
 
 	interface Props {
-		variant: 'conformal' | 'causal' | 'equisentinel' | 'tabular' | 'glzr' | 'trello' | 'api' | 'web';
+		variant: 'conformal' | 'causal' | 'equisentinel' | 'tabular' | 'glzr' | 'trello' | 'api' | 'web' | 'localive';
 		title: string;
 		media?: ProjectMediaSpec;
 	}
@@ -22,7 +22,12 @@
 		class="h-full w-full object-cover"
 	></video>
 {:else if media?.type === 'image'}
-	<img src={media.src} alt={media.alt} loading="lazy" class="h-full w-full bg-[var(--surf)] object-contain p-2" />
+	<img
+		src={media.src}
+		alt={media.alt}
+		loading="lazy"
+		class={`h-full w-full ${media.fit === 'cover' ? 'object-cover' : 'bg-[var(--surf)] object-contain p-2'}`}
+	/>
 {:else}
 	<!-- Crisp light instrumentation preview aligned with the uncertainty-to-confidence palette -->
 	<div class="flex h-full w-full items-center justify-center bg-[var(--bg)] p-6">
@@ -106,6 +111,17 @@
 				<text x="52" y="64" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#2042D6">GET  /api/v1/appointments</text>
 				<text x="52" y="120" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#0F172A">POST /api/v1/treatments</text>
 				<text x="52" y="176" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#525E75">OPENAPI  /docs/scramble</text>
+			</svg>
+		{:else if variant === 'localive'}
+			<svg viewBox="0 0 400 230" class="h-full w-full" role="img" aria-label={title}>
+				<rect x="32" y="34" width="336" height="44" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+				<rect x="32" y="92" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#2042D6" />
+				<rect x="208" y="92" width="160" height="48" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+				<rect x="32" y="154" width="336" height="42" rx="10" fill="#FFFFFF" stroke="#DCE3EE" />
+				<text x="52" y="60" font-family="Figtree, sans-serif" font-size="11.5" font-weight="600" fill="#0F172A">Localive · Laravel Bilingual CMS API</text>
+				<text x="52" y="120" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="#2042D6">ID / EN + RBAC</text>
+				<text x="226" y="120" font-family="JetBrains Mono, monospace" font-size="10" fill="#525E75">Draft / Publish Flow</text>
+				<text x="52" y="179" font-family="JetBrains Mono, monospace" font-size="10" fill="#525E75">Automated Image Pipeline · Shared Hosting Ready</text>
 			</svg>
 		{:else}
 			<svg viewBox="0 0 400 230" class="h-full w-full" role="img" aria-label={title}>

@@ -54,9 +54,9 @@ describe('component interaction helpers', () => {
 	});
 
 	it('computes exact featured and secondary project counts per filter', () => {
-		expect(getProjectCounts('all')).toEqual({ featured: 3, secondary: 5, total: 8 });
-		expect(getProjectCounts('ds-ai')).toEqual({ featured: 3, secondary: 1, total: 4 });
-		expect(getProjectCounts('swe')).toEqual({ featured: 0, secondary: 4, total: 4 });
+		expect(getProjectCounts('all')).toEqual({ featured: 3, secondary: 7, total: 10 });
+		expect(getProjectCounts('ds-ai')).toEqual({ featured: 3, secondary: 2, total: 5 });
+		expect(getProjectCounts('swe')).toEqual({ featured: 0, secondary: 5, total: 5 });
 	});
 
 	it('toggles conformal alpha between 0.10 and 0.05', () => {
