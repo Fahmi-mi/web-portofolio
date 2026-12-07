@@ -67,8 +67,8 @@
 			if (reducedMotion) {
 				perceiveScan = 1;
 			} else {
-				// Start scanning only once Hero exits and Perceive sits cleanly in view, sweeping 0 -> 1 over pinned dwell
-				const rawScan = (vh * 0.08 - r0.top) / Math.max(1, vh * 0.6);
+				// Start after Perceive enters completely and sweep 0 -> 1 smoothly across its prolonged dwell
+				const rawScan = (vh * 0.05 - r0.top) / Math.max(1, vh * 0.9);
 				perceiveScan = Math.max(0, Math.min(1, rawScan));
 			}
 
@@ -247,18 +247,16 @@
 				</p>
 			</div>
 
-			<!-- Editorial right column: clean copy + hairline metric rows, zero AI-slop cards/pills -->
+			<!-- Editorial right column: equal prolonged dwell per step so tempo stays even and copy stays readable -->
 			<div class="-mt-[4svh] pb-[10vh] pt-[44svh] md:mt-0 md:py-[6vh]">
 				{#each STORY_STEPS as step, idx (step.id)}
 					<div
 						bind:this={stepEls[idx]}
-						class={`flex flex-col justify-center py-8 transition-opacity duration-400 ${
-							idx === 0
-								? 'min-h-[82svh] md:min-h-[128svh] md:justify-start'
-								: 'min-h-[68svh] md:min-h-[84svh]'
-						} ${activeStepIndex === idx ? 'opacity-100' : 'opacity-28'}`}
+						class={`flex min-h-[82svh] flex-col justify-center py-8 transition-opacity duration-400 md:min-h-[165svh] md:justify-start ${
+							activeStepIndex === idx ? 'opacity-100' : 'opacity-28'
+						}`}
 					>
-						<div class={idx === 0 ? 'md:sticky md:top-0 md:flex md:h-[92svh] md:flex-col md:justify-center' : ''}>
+						<div class="md:sticky md:top-0 md:flex md:h-[94svh] md:flex-col md:justify-center">
 							<div class="mb-2.5 text-sm font-semibold text-[var(--acc)]">
 								{step.kicker}
 							</div>
