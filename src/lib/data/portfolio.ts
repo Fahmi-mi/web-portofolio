@@ -376,18 +376,6 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 			'Dental clinic CMS and operational REST API engineered in Laravel with automated Scramble API documentation.',
 		stack: ['PHP', 'Laravel', 'REST API', 'Scramble'],
 		repoUrl: 'https://github.com/Fahmi-mi/tentang-dental-be'
-	},
-	{
-		id: 'snapshoot',
-		title: 'Snapshoot',
-		period: 'Web App',
-		category: 'swe',
-		visualVariant: 'web',
-		summary:
-			'Virtual photobooth web application deployed live for interactive browser capture and framing.',
-		stack: ['HTML', 'CSS', 'Web App'],
-		repoUrl: 'https://github.com/Fahmi-mi/snapshoot',
-		liveUrl: 'https://fahmi-mi.github.io/snapshoot/'
 	}
 ];
 
