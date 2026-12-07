@@ -90,6 +90,23 @@
 			repoUrl: SECONDARY_PROJECTS[3].repoUrl
 		},
 		{
+			id: SECONDARY_PROJECTS[4].id,
+			title: SECONDARY_PROJECTS[4].title,
+			categoryLabel: 'Software Eng',
+			visualVariant: SECONDARY_PROJECTS[4].visualVariant,
+			media: SECONDARY_PROJECTS[4].media,
+			shortDesc: 'Company website with MySQL persistence and JSON cache fallback.',
+			fullSummary: SECONDARY_PROJECTS[4].summary,
+			metaTail: 'PHP, MySQL, Live Site.',
+			highlights: [
+				'Shipped tour package pricing, destination showcases, email inquiry handling (send_email.php), and testimonial APIs (get_testimoni.php, post_testimoni.php).',
+				'Built MySQL persistence with spam protection and automatic JSON cache fallback (cache/testimoni.json), plus sitemap.xml and robots.txt SEO.'
+			],
+			stack: SECONDARY_PROJECTS[4].stack,
+			repoUrl: SECONDARY_PROJECTS[4].repoUrl,
+			liveUrl: SECONDARY_PROJECTS[4].liveUrl
+		},
+		{
 			id: SECONDARY_PROJECTS[1].id,
 			title: SECONDARY_PROJECTS[1].title,
 			categoryLabel: 'Software Eng',
