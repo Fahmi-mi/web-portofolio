@@ -266,16 +266,13 @@
 		</p>
 		<div class="mt-8 flex flex-wrap gap-2.5">
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				Universitas Gadjah Mada
+				Backend Engineer
 			</span>
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				Yogyakarta, Indonesia
+				AI Engineer
 			</span>
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				AI Calibration &amp; Causal ML
-			</span>
-			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				Fullstack &amp; Production Backends
+				Data Scientist
 			</span>
 		</div>
 	</div>
@@ -364,9 +361,9 @@
 			role="dialog"
 			aria-modal="true"
 			aria-labelledby="project-modal-title"
-			class="modal-enter relative w-full max-w-5xl overflow-hidden rounded-[24px] border border-[var(--line)] bg-[var(--surf)] p-5 shadow-[0_32px_72px_-24px_rgba(15,23,42,0.24)] sm:p-8"
+			class="modal-enter relative w-full max-w-5xl overflow-hidden rounded-[22px] border border-[var(--line)] bg-[var(--surf)] p-4 shadow-[0_32px_72px_-24px_rgba(15,23,42,0.24)] sm:rounded-[24px] sm:p-8"
 		>
-			<div class="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-3.5">
+			<div class="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-3 sm:pb-3.5">
 				<span class="text-sm font-semibold text-[var(--acc)]">
 					{selectedProject.categoryLabel}
 				</span>
@@ -379,7 +376,7 @@
 				</button>
 			</div>
 
-			<div class="mt-6 grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+			<div class="mt-4 grid grid-cols-1 items-center gap-4 sm:mt-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
 				<div class="aspect-[16/9] max-h-[210px] w-full overflow-hidden rounded-[18px] border border-[var(--line)] bg-[var(--bg)] sm:aspect-[16/10] sm:max-h-none">
 					<ProjectMedia
 						variant={selectedProject.visualVariant}

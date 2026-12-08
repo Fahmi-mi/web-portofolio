@@ -13,17 +13,22 @@
 
 	const entries: TimelineEntry[] = [
 		{
-			id: 'smart-school',
-			date: 'Jul 2026, freelance',
-			title: 'Smart School Platform',
-			description: 'AI-assisted exams and a live school dashboard. Laravel.'
+			id: 'ristek',
+			date: 'Sep 2025',
+			title: '2nd runner-up, Datathon',
+			description: 'RISTEK Fasilkom, Universitas Indonesia.'
 		},
 		{
-			id: 'localive',
-			date: 'Jul 2026, freelance',
-			title: 'Localive Tourist Village Platform',
-			description: 'Bilingual CMS with role-based access.',
-			links: [{ label: 'Repository', href: 'https://github.com/Fahmi-mi/localive-be' }]
+			id: 'pingfest',
+			date: 'Oct 2025',
+			title: '3rd place, Data Visualization Competition',
+			description: 'Pingfest IT Venture, Universitas Sebelas Maret.'
+		},
+		{
+			id: 'assets-ugm',
+			date: 'Feb 2026 to now',
+			title: 'ASSETS UGM, Data Science & AI division',
+			description: 'Mentoring juniors in ML fundamentals.'
 		},
 		{
 			id: 'jogja-tour',
@@ -36,22 +41,17 @@
 			]
 		},
 		{
-			id: 'assets-ugm',
-			date: 'Feb 2026 to now',
-			title: 'ASSETS UGM, Data Science & AI division',
-			description: 'Mentoring juniors in ML fundamentals.'
+			id: 'localive',
+			date: 'Jul 2026, freelance',
+			title: 'Localive Tourist Village Platform',
+			description: 'Bilingual CMS with role-based access.',
+			links: [{ label: 'Repository', href: 'https://github.com/Fahmi-mi/localive-be' }]
 		},
 		{
-			id: 'pingfest',
-			date: 'Oct 2025',
-			title: '3rd place, Data Visualization Competition',
-			description: 'Pingfest IT Venture, Universitas Sebelas Maret.'
-		},
-		{
-			id: 'ristek',
-			date: 'Sep 2025',
-			title: '2nd runner-up, Datathon',
-			description: 'RISTEK Fasilkom, Universitas Indonesia.'
+			id: 'smart-school',
+			date: 'Jul 2026, freelance',
+			title: 'Smart School Platform',
+			description: 'AI-assisted exams and a live school dashboard. Laravel.'
 		}
 	];
 
