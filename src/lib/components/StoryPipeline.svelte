@@ -19,10 +19,10 @@
 
 	// Normalized to the 1600x1060 perceive.webp frame over the 4 workers
 	const PERCEIVE_BOXES: VisionBox[] = [
-		{ label: 'vest · person', score: '0.94', x: 7, y: 27, w: 28, h: 43, hot: true },
-		{ label: 'helmet · worker', score: '0.91', x: 35, y: 24, w: 18, h: 45 },
+		{ label: 'vest', score: '0.94', x: 7, y: 27, w: 28, h: 43, hot: true },
+		{ label: 'helmet', score: '0.91', x: 35, y: 24, w: 18, h: 45 },
 		{ label: 'person', score: '0.89', x: 54, y: 40, w: 18, h: 29 },
-		{ label: 'helmet · vest', score: '0.92', x: 77, y: 25, w: 18, h: 44, hot: true }
+		{ label: 'worker', score: '0.92', x: 77, y: 25, w: 18, h: 44, hot: true }
 	];
 
 	let canvasEl = $state<HTMLCanvasElement | null>(null);
@@ -60,15 +60,17 @@
 			const r0 = s0.getBoundingClientRect();
 			const r1 = s1.getBoundingClientRect();
 			const vh = window.innerHeight || 900;
-			const refY = window.innerWidth <= 820 ? vh * 0.75 : vh * 0.5;
+			const isMobile = window.innerWidth < 768;
+			const refY = isMobile ? vh * 0.6 : vh * 0.5;
 			continuousG = computeContinuousSceneIndex(refY, r0.top + r0.height / 2, r1.top + r1.height / 2);
 			activeStepIndex = Math.min(3, Math.floor(continuousG));
 
 			if (reducedMotion) {
 				perceiveScan = 1;
 			} else {
-				// Start after Perceive enters completely and sweep 0 -> 1 smoothly across its prolonged dwell
-				const rawScan = (vh * 0.05 - r0.top) / Math.max(1, vh * 0.9);
+				const rawScan = isMobile
+					? (vh * 0.36 - r0.top) / Math.max(1, vh * 0.28)
+					: (vh * 0.06 - r0.top) / Math.max(1, vh * 0.65);
 				perceiveScan = Math.max(0, Math.min(1, rawScan));
 			}
 
@@ -107,9 +109,9 @@
 <section id="story" class="border-t border-[var(--line)]">
 	<div class="wrap">
 		<div class="story-grid relative grid grid-cols-1 gap-0 md:grid-cols-[1.32fr_0.68fr] md:gap-[clamp(24px,4vw,56px)]">
-			<div class="stage-wrap sticky top-0 z-10 flex h-[52svh] flex-col justify-center bg-gradient-to-b from-[var(--bg)] via-[var(--bg)]/95 to-transparent py-2 md:z-auto md:h-[100svh] md:bg-none md:py-0">
+			<div class="stage-wrap sticky top-0 z-10 flex flex-col justify-start border-b border-[var(--line)] bg-[var(--bg)] pb-3 pt-[max(28px,env(safe-area-inset-top))] md:z-auto md:h-[100svh] md:justify-center md:border-b-0 md:bg-transparent md:py-0">
 				<div
-					class="relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[var(--line)] shadow-[0_18px_46px_-30px_rgba(15,23,42,0.16)] md:max-h-[72svh] md:rounded-[22px]"
+					class="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[var(--line)] shadow-[0_18px_46px_-30px_rgba(15,23,42,0.16)] md:max-h-[72svh] md:rounded-[22px]"
 					style="background-color: {currentStep.surfaceBg};"
 				>
 					{#each STORY_STEPS as step, idx (step.id)}
@@ -175,7 +177,7 @@
 								{#each PERCEIVE_BOXES as box}
 									{@const revealed = perceiveScan * 100 >= box.x + box.w * 0.45}
 									<span
-										class={`pointer-events-none absolute -translate-y-full px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white transition-opacity duration-200 ${
+										class={`pointer-events-none absolute -translate-y-full whitespace-nowrap px-1 py-0 font-mono text-[8px] font-semibold leading-tight text-white transition-opacity duration-200 sm:px-1.5 sm:py-0.5 sm:text-[10px] ${
 											box.hot ? 'bg-[var(--hot)]' : 'bg-[var(--acc)]'
 										} ${revealed ? 'opacity-100' : 'opacity-0'}`}
 										style="left: {box.x}%; top: {box.y}%;"
@@ -233,45 +235,46 @@
 								interactiveDecide = !interactiveDecide;
 								loopCtrl?.triggerStaticFrame();
 							}}
-							class="absolute bottom-3 right-3 z-10 cursor-pointer rounded-full border border-[var(--line)] bg-[var(--surf)]/95 px-3 py-1 text-xs font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+							class="absolute bottom-2 right-2 z-10 cursor-pointer rounded-full border border-[var(--line)] bg-[var(--surf)]/95 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--ink)] transition-colors hover:border-[var(--ink)] md:bottom-3 md:right-3 md:px-3 md:py-1 md:text-xs"
 						>
 							{interactiveDecide ? 'Show real dashboard' : 'Drag threshold'}
 						</button>
 					{/if}
 				</div>
 
-				<p class="mt-2.5 hidden text-xs font-medium text-[var(--mute)] md:block">
+				<p class="mt-1.5 truncate text-[11px] font-medium text-[var(--mute)] md:mt-2.5 md:text-xs">
 					{activeStepIndex === 3 && interactiveDecide
 						? 'Interactive calibration curve: drag the threshold line left or right'
 						: currentStep.caption}
 				</p>
 			</div>
 
-			<!-- Editorial right column: equal prolonged dwell per step so tempo stays even and copy stays readable -->
-			<div class="-mt-[4svh] pb-[10vh] pt-[44svh] md:mt-0 md:py-[6vh]">
+			<!-- Editorial right column: sized compactly on mobile below sticky stage, brisk 120svh dwell on desktop -->
+			<div class="pb-10 pt-4 md:mt-0 md:py-[6vh]">
 				{#each STORY_STEPS as step, idx (step.id)}
 					<div
 						bind:this={stepEls[idx]}
-						class={`flex min-h-[82svh] flex-col justify-center py-8 transition-opacity duration-400 md:min-h-[165svh] md:justify-start ${
+						data-story-step={idx}
+						class={`flex min-h-[54svh] flex-col justify-start py-6 transition-opacity duration-400 md:min-h-[120svh] md:py-8 ${
 							activeStepIndex === idx ? 'opacity-100' : 'opacity-28'
 						}`}
 					>
-						<div class="md:sticky md:top-0 md:flex md:h-[94svh] md:flex-col md:justify-center">
-							<div class="mb-2.5 text-sm font-semibold text-[var(--acc)]">
+						<div class="md:sticky md:top-0 md:flex md:h-[90svh] md:flex-col md:justify-center">
+							<div class="mb-2 text-sm font-semibold text-[var(--acc)] md:mb-2.5">
 								{step.kicker}
 							</div>
 
-							<h2 class="font-display mb-3.5 text-[clamp(28px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.02em] text-[var(--ink)]">
+							<h2 class="font-display mb-3 text-[clamp(26px,3.4vw,44px)] leading-[1.08] font-bold tracking-[-0.02em] text-[var(--ink)] md:mb-3.5">
 								{step.title}
 							</h2>
 
-							<p class="mb-6 max-w-[44ch] text-base leading-[1.68] text-[var(--mute)]">
+							<p class="mb-5 max-w-[44ch] text-[15px] leading-[1.62] text-[var(--mute)] md:mb-6 md:text-base md:leading-[1.68]">
 								{step.body}
 							</p>
 
 							<dl class="max-w-[46ch]">
 								{#each step.metrics as metric}
-									<div class="border-t border-[var(--line)] py-3">
+									<div class="border-t border-[var(--line)] py-2.5 md:py-3">
 										<dt class="text-xs font-medium text-[var(--mute)]">
 											{metric.label}
 										</dt>

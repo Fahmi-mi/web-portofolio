@@ -26,7 +26,7 @@
 		src={media.src}
 		alt={media.alt}
 		loading="lazy"
-		class={`h-full w-full ${media.fit === 'cover' ? 'object-cover' : 'bg-[var(--surf)] object-contain p-2'}`}
+		class={`h-full w-full ${media.fit === 'cover' ? 'object-cover' : 'bg-[var(--surf)] object-contain p-1'}`}
 	/>
 {:else}
 	<!-- Crisp light instrumentation preview aligned with the uncertainty-to-confidence palette -->

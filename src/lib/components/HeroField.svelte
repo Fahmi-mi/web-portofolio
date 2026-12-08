@@ -54,9 +54,6 @@
 			</a>
 
 			<div class="flex items-center gap-6 text-[15px]">
-				<a href="#story" class="hidden font-medium text-[var(--mute)] transition-colors hover:text-[var(--ink)] md:inline">
-					Story
-				</a>
 				<a href="#work" class="hidden font-medium text-[var(--mute)] transition-colors hover:text-[var(--ink)] md:inline">
 					Projects
 				</a>

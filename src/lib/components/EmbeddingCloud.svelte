@@ -135,7 +135,7 @@
 	});
 </script>
 
-<div id="cloud" bind:this={containerEl} aria-hidden="true" class="relative h-[340svh]">
+<div id="cloud" bind:this={containerEl} aria-hidden="true" class="relative h-[260svh]">
 	<div
 		class="sticky top-0 h-[100svh] overflow-hidden"
 		style="background: radial-gradient(ellipse at 50% 50%, #ffffff 0%, var(--bg) 72%);"
