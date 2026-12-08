@@ -69,7 +69,7 @@
 				perceiveScan = 1;
 			} else {
 				const rawScan = isMobile
-					? (vh * 0.34 - r0.top) / Math.max(1, vh * 0.28)
+					? (vh * 0.36 - r0.top) / Math.max(1, vh * 0.28)
 					: (vh * 0.06 - r0.top) / Math.max(1, vh * 0.65);
 				perceiveScan = Math.max(0, Math.min(1, rawScan));
 			}
@@ -109,7 +109,7 @@
 <section id="story" class="border-t border-[var(--line)]">
 	<div class="wrap">
 		<div class="story-grid relative grid grid-cols-1 gap-0 md:grid-cols-[1.32fr_0.68fr] md:gap-[clamp(24px,4vw,56px)]">
-			<div class="stage-wrap sticky top-0 z-10 flex flex-col justify-start border-b border-[var(--line)] bg-[var(--bg)] pb-2 pt-3 md:z-auto md:h-[100svh] md:justify-center md:border-b-0 md:bg-transparent md:py-0">
+			<div class="stage-wrap sticky top-0 z-10 flex flex-col justify-start border-b border-[var(--line)] bg-[var(--bg)] pb-3 pt-[max(28px,env(safe-area-inset-top))] md:z-auto md:h-[100svh] md:justify-center md:border-b-0 md:bg-transparent md:py-0">
 				<div
 					class="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] border border-[var(--line)] shadow-[0_18px_46px_-30px_rgba(15,23,42,0.16)] md:max-h-[72svh] md:rounded-[22px]"
 					style="background-color: {currentStep.surfaceBg};"
