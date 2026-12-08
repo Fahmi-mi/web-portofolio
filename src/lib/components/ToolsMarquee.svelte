@@ -7,7 +7,7 @@
 		{ name: 'Languages', items: 'Python, SQL, TypeScript, Go, PHP' },
 		{
 			name: 'ML and statistics',
-			items: 'scikit-learn, LightGBM, PyTorch, EconML, MAPIE, SciPy, pandas, Polars'
+			items: 'scikit-learn, LightGBM, XGBoost, CatBoost, PyTorch, TensorFlow, EconML, MAPIE, SciPy, pandas, Polars, Matplotlib, Seaborn'
 		},
 		{ name: 'LLM and retrieval', items: 'LangGraph, LangChain, FAISS, FastAPI' },
 		{

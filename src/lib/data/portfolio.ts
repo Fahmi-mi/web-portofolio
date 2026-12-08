@@ -347,14 +347,14 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 	},
 	{
 		id: 'simovis',
-		title: 'Simovis (PPE Detection)',
+		title: 'Simovis',
 		period: 'AI Engineering',
 		category: 'ds-ai',
 		visualVariant: 'tabular',
 		media: {
 			type: 'image',
-			src: '/media/perceive.webp',
-			alt: 'Construction workers inspected for safety helmets and vests in Simovis computer vision pipeline',
+			src: '/media/simovis.webp',
+			alt: 'Simovis visual PPE monitoring system banner featuring hard hat, earmuffs, safety goggles, and gloves',
 			fit: 'cover'
 		},
 		summary:
@@ -390,6 +390,11 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 		period: 'Backend System',
 		category: 'swe',
 		visualVariant: 'api',
+		media: {
+			type: 'image',
+			src: '/media/tentang-dental.webp',
+			alt: 'Tentang Dental web platform and patient testimonials backed by Laravel REST API'
+		},
 		summary:
 			'Dental clinic CMS and operational REST API engineered in Laravel with automated Scramble API documentation.',
 		stack: ['PHP', 'Laravel', 'REST API', 'Scramble'],
@@ -401,6 +406,11 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 		period: 'February - March 2026',
 		category: 'swe',
 		visualVariant: 'web',
+		media: {
+			type: 'image',
+			src: '/media/jogja-tour-borobudur.webp',
+			alt: 'Jogja Tour Borobudur live tourism company website hero section'
+		},
 		summary:
 			'Production tourism company website with tour pricing, inquiry endpoints, testimonial APIs, and automatic JSON cache fallback for shared-hosting reliability.',
 		stack: ['PHP', 'MySQL', 'JavaScript', 'JSON Cache Fallback', 'SEO'],
@@ -413,6 +423,11 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 		period: 'July 2026',
 		category: 'swe',
 		visualVariant: 'localive',
+		media: {
+			type: 'image',
+			src: '/media/localive.webp',
+			alt: 'Localive bilingual tourist-village platform powered by Laravel REST API and automated image pipeline'
+		},
 		summary:
 			'Laravel REST API powering a bilingual (ID/EN) tourist-village CMS with draft/publish workflows, RBAC, and automated shared-hosting image optimization.',
 		stack: ['PHP', 'Laravel', 'REST API', 'RBAC', 'Image Pipeline'],
@@ -499,9 +514,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
 			'SciPy',
 			'scikit-learn',
 			'LightGBM',
+			'XGBoost',
+			'CatBoost',
 			'EconML',
 			'MAPIE',
 			'PyTorch',
+			'TensorFlow',
 			'Matplotlib',
 			'Seaborn',
 			'LangGraph',
@@ -576,9 +594,12 @@ export const MARQUEE_ROWS: { top: MarqueeSkill[]; bottom: MarqueeSkill[] } = {
 		{ name: 'SciPy', iconSrc: '/icons/scipy.svg' },
 		{ name: 'scikit-learn', iconSrc: '/icons/scikit-learn.svg' },
 		{ name: 'LightGBM', iconSrc: '/icons/lightgbm.svg' },
+		{ name: 'XGBoost', iconSrc: '/icons/xgboost.svg' },
+		{ name: 'CatBoost', iconSrc: '/icons/catboost.svg' },
 		{ name: 'EconML', iconSrc: '/icons/econml.png' },
 		{ name: 'MAPIE', iconSrc: '/icons/mapie.png' },
 		{ name: 'PyTorch', iconSrc: '/icons/pytorch.svg' },
+		{ name: 'TensorFlow', iconSrc: '/icons/tensorflow.svg' },
 		{ name: 'Matplotlib', iconSrc: '/icons/matplotlib.svg' }
 	],
 	bottom: [

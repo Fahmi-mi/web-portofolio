@@ -266,16 +266,13 @@
 		</p>
 		<div class="mt-8 flex flex-wrap gap-2.5">
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				Universitas Gadjah Mada
+				Backend Engineer
 			</span>
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				Yogyakarta, Indonesia
+				AI Engineer
 			</span>
 			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				AI Calibration &amp; Causal ML
-			</span>
-			<span class="rounded-full border border-[var(--line)] bg-[var(--surf)] px-3.5 py-1.5 text-sm text-[var(--mute)]">
-				Fullstack &amp; Production Backends
+				Data Scientist
 			</span>
 		</div>
 	</div>
