@@ -368,6 +368,11 @@ export const SECONDARY_PROJECTS: SecondaryProject[] = [
 		period: 'Open Source',
 		category: 'swe',
 		visualVariant: 'glzr',
+		media: {
+			type: 'image',
+			src: '/media/glzr.webp',
+			alt: 'Glzr terminal-first developer workspace showing file tree, shell pane, and C++ code editor'
+		},
 		summary:
 			'Terminal-first developer workspace crafted with Svelte for streamlined Linux workflow management.',
 		stack: ['Svelte', 'Linux', 'Workspace Tooling'],
