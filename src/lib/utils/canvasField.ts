@@ -12,10 +12,6 @@ export function clamp01(value: number, min = 0, max = 1): number {
 	return Math.max(min, Math.min(max, value));
 }
 
-export function smoothstep(v: number): number {
-	return v * v * (3 - 2 * v);
-}
-
 export function createSeededRng(seed: number): () => number {
 	let a = seed;
 	return () => {
