@@ -2,7 +2,6 @@
 	import { onMount } from 'svelte';
 	import HeroField from '$lib/components/HeroField.svelte';
 	import StoryPipeline from '$lib/components/StoryPipeline.svelte';
-	import EmbeddingCloud from '$lib/components/EmbeddingCloud.svelte';
 	import AboutProjects from '$lib/components/AboutProjects.svelte';
 	import ExperienceTimeline from '$lib/components/ExperienceTimeline.svelte';
 	import ToolsMarquee from '$lib/components/ToolsMarquee.svelte';
@@ -54,7 +53,6 @@
 <HeroField {confidence} {pointerX} {pointerY} />
 <main>
 	<StoryPipeline />
-	<EmbeddingCloud {pointerX} {pointerY} />
 	<AboutProjects />
 	<ExperienceTimeline />
 	<ToolsMarquee />
